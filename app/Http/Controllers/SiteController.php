@@ -35,4 +35,9 @@ class SiteController extends Controller
     {
         return view('product-detail', compact('umkm', 'product'));
     }
+
+    public function agenda(): View
+    {
+        return view('agenda');
+    }
 }

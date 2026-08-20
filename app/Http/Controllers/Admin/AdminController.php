@@ -52,6 +52,16 @@ class AdminController extends Controller
         return view('admin.user-form');
     }
 
+    public function agenda(): View
+    {
+        return view('admin.agenda');
+    }
+
+    public function createAgenda(): View
+    {
+        return view('admin.agenda-form');
+    }
+
     public function settings(): View
     {
         return view('admin.settings');

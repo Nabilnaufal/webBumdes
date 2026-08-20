@@ -12,11 +12,12 @@ Route::controller(SiteController::class)->group(function () {
     Route::get('/umkm', 'umkm')->name('umkm.index');
     Route::get('/umkm/{umkm}', 'umkmDetail')->name('umkm.show');
     Route::get('/umkm/{umkm}/produk/{product}', 'product')->name('products.show');
+    Route::get('/agenda', 'agenda')->name('agenda.index');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return redirect()->route('admin.dashboard');
     })->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -34,6 +35,8 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->controller(AdminCont
     Route::get('/umkm/{umkm}/produk/tambah', 'createProduct')->name('products.create');
     Route::get('/users', 'users')->name('users.index');
     Route::get('/users/tambah', 'createUser')->name('users.create');
+    Route::get('/agenda', 'agenda')->name('agenda.index');
+    Route::get('/agenda/tambah', 'createAgenda')->name('agenda.create');
     Route::get('/pengaturan', 'settings')->name('settings');
 });
 

@@ -4,7 +4,14 @@
 @section('active', 'dashboard')
 
 @section('topbar')
-<header class="admin-topbar"><button class="admin-menu" aria-label="Buka sidebar">☰</button><input class="input max-w-[320px]" placeholder="Cari menu atau data..."><div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-[22px] max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full"><span class="badge">3 notifikasi</span><strong>Admin Unit & UMKM</strong></div></header>
+<header class="admin-topbar">
+    <button class="admin-menu" aria-label="Buka sidebar">☰</button>
+    <input class="input max-w-[320px]" placeholder="Cari menu atau data...">
+    <div class="actions flex items-center gap-3">
+        <span class="badge">3 notifikasi</span>
+        <strong>Admin Unit & UMKM</strong>
+    </div>
+</header>
 @endsection
 
 @section('content')
