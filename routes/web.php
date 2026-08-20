@@ -71,6 +71,7 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
     });
 
     Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('settings');
+    Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
 });
 
 require __DIR__.'/auth.php';

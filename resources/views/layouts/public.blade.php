@@ -13,6 +13,9 @@
     @include('partials.site-header', ['activePage' => trim($__env->yieldContent('active', ''))])
 
     <main>
+        <div class="container my-4">
+            @include('partials.flash')
+        </div>
         @yield('content')
     </main>
 
