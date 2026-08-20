@@ -21,7 +21,7 @@
             <!-- Nama Unit -->
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-sitemap me-1 text-[var(--muted)]"></i> Nama Unit Desa</label>
-                <input class="input" placeholder="Contoh: BUMDes Sukamaju" value="{{ isset($unit) ? 'BUMDes Sukamaju' : '' }}">
+                <input class="input" placeholder="Contoh: BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}" value="{{ isset($unit) ? 'BUMDes ' . ($setting->nama_desa ?? 'Sukamaju') : '' }}">
             </div>
 
             <!-- Ketua / Penanggung Jawab -->

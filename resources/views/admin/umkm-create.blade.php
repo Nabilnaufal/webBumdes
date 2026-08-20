@@ -16,7 +16,7 @@
 <div class="card p-6 rounded-2xl bg-white border" style="border-color:var(--line)">
   <div class="kicker">Data Usaha</div>
   <h1 class="text-2xl font-extrabold" style="color:var(--ink)">{{ isset($umkm) ? 'Edit Profil UMKM' : 'Profil UMKM Baru' }}</h1>
-  <p class="mt-1 text-sm" style="color:var(--muted)">Lengkapi data profil usaha UMKM mitra BUMDes Sukamaju.</p>
+  <p class="mt-1 text-sm" style="color:var(--muted)">Lengkapi data profil usaha UMKM mitra BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}.</p>
 
   <form class="mt-6">
     <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-4">

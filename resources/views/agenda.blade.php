@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Agenda Kegiatan — Desa Sukamaju')
+@section('title', 'Agenda Kegiatan — ' . ($setting->nama_desa ?? 'Desa Sukamaju'))
 @section('active', 'agenda')
 
 @section('content')
@@ -11,7 +11,7 @@
 <section class="page-hero" data-aos="fade-up">
     <div class="container">
         <div class="kicker">Jadwal & Kegiatan</div>
-        <h1>Agenda Desa Sukamaju</h1>
+        <h1>Agenda {{ $setting->nama_desa ?? 'Desa Sukamaju' }}</h1>
         <p>Rapat, pelatihan, panen, dan berbagai kegiatan BUMDes dan unit desa lainnya yang bisa diikuti warga.</p>
     </div>
 </section>
@@ -27,12 +27,12 @@
 
 @php
 $agendas = [
-    ['img'=>'photo-1560472354-b33ff0c44a43','cat'=>'Rapat',      'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Sabtu, 24 Agustus 2026 · 09.00 WIB',       'judul'=>'Rapat Koordinasi Pengurus BUMDes Kuartal III',     'desc'=>'Evaluasi pencapaian program, penyusunan RAB, dan pembahasan pengembangan unit pertokoan desa.','loc'=>'Balai Desa Sukamaju'],
+    ['img'=>'photo-1560472354-b33ff0c44a43','cat'=>'Rapat',      'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Sabtu, 24 Agustus 2026 · 09.00 WIB',       'judul'=>'Rapat Koordinasi Pengurus BUMDes Kuartal III',     'desc'=>'Evaluasi pencapaian program, penyusunan RAB, dan pembahasan pengembangan unit pertokoan desa.','loc'=>'Balai ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
     ['img'=>'photo-1605000797499-95a51c5269ae','cat'=>'Panen',    'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Minggu, 1 September 2026 · 06.00 WIB',      'judul'=>'Panen Raya Gabungan Kelompok Tani Gapoktan',       'desc'=>'Panen serentak padi sawah musim tanam ketiga bersama warga, diikuti distribusi ke koperasi desa.','loc'=>'Sawah Blok B – Dusun Mekar'],
     ['img'=>'photo-1552664730-d307ca884978','cat'=>'Pelatihan',  'status'=>'Berlangsung','sc'=>'#3b82f6','tgl'=>'Senin–Rabu, 18–20 Agustus 2026 · 08.00 WIB', 'judul'=>'Pelatihan Digital Marketing untuk Pelaku UMKM',    'desc'=>'Workshop intensif pemasaran digital, foto produk, dan pengelolaan toko online bagi mitra UMKM BUMDes.','loc'=>'Gedung BUMDes Lt. 2'],
-    ['img'=>'photo-1488521787991-ed7bbaae773c','cat'=>'Kesehatan','status'=>'Selesai',    'sc'=>'#94a3b8','tgl'=>'Rabu, 7 Agustus 2026 · 07.30 WIB',          'judul'=>'Posyandu Balita & Ibu Hamil Bulan Agustus',        'desc'=>'Pemeriksaan berat badan, imunisasi rutin, dan konsultasi gizi ibu hamil dan ibu menyusui.','loc'=>'Polindes Desa Sukamaju'],
-    ['img'=>'photo-1517245386807-bb43f82c33c4','cat'=>'Musyawarah','status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Jumat, 5 September 2026 · 19.30 WIB',     'judul'=>'Musyawarah Desa: Pembangunan Jalan Usaha Tani',    'desc'=>'Musdes membahas prioritas pembangunan jalan usaha tani dan anggaran Dana Desa Tahap II 2026.','loc'=>'Balai Desa Sukamaju'],
-    ['img'=>'photo-1533900298318-6b8da08a523e','cat'=>'Pameran',  'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Sabtu–Minggu, 20–21 September 2026 · 08.00 WIB','judul'=>'Bazaar & Pameran Produk UMKM Desa Sukamaju','desc'=>'Ajang promosi produk lokal: kopi, kerajinan, olahan pangan, dan kuliner khas warga desa.','loc'=>'Lapangan Desa Sukamaju'],
+    ['img'=>'photo-1488521787991-ed7bbaae773c','cat'=>'Kesehatan','status'=>'Selesai',    'sc'=>'#94a3b8','tgl'=>'Rabu, 7 Agustus 2026 · 07.30 WIB',          'judul'=>'Posyandu Balita & Ibu Hamil Bulan Agustus',        'desc'=>'Pemeriksaan berat badan, imunisasi rutin, dan konsultasi gizi ibu hamil dan ibu menyusui.','loc'=>'Polindes ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
+    ['img'=>'photo-1517245386807-bb43f82c33c4','cat'=>'Musyawarah','status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Jumat, 5 September 2026 · 19.30 WIB',     'judul'=>'Musyawarah Desa: Pembangunan Jalan Usaha Tani',    'desc'=>'Musdes membahas prioritas pembangunan jalan usaha tani dan anggaran Dana Desa Tahap II 2026.','loc'=>'Balai ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
+    ['img'=>'photo-1533900298318-6b8da08a523e','cat'=>'Pameran',  'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Sabtu–Minggu, 20–21 September 2026 · 08.00 WIB','judul'=>'Bazaar & Pameran Produk UMKM ' . ($setting->nama_desa ?? 'Desa Sukamaju'),'desc'=>'Ajang promosi produk lokal: kopi, kerajinan, olahan pangan, dan kuliner khas warga desa.','loc'=>'Lapangan ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
 ];
 @endphp
 

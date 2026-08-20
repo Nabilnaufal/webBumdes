@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Atur Ulang Password - Unit Desa & UMKM Sukamaju</title>
+    <title>Atur Ulang Password - Unit Desa & UMKM {{ $setting->nama_desa ?? 'Sukamaju' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">

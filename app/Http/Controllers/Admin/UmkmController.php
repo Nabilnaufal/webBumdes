@@ -3,27 +3,37 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\setting;
 use Illuminate\Contracts\View\View;
 
 class UmkmController extends Controller
 {
     public function index(): View
     {
-        return view('admin.umkm');
+        $setting = setting::first();
+
+        return view('admin.umkm', compact('setting'));
     }
 
     public function create(): View
     {
-        return view('admin.umkm-create');
+        $setting = setting::first();
+
+        return view('admin.umkm-create', compact('setting'));
     }
 
     public function show(string $umkm): View
     {
-        return view('admin.umkm-detail', compact('umkm'));
+        $setting = setting::first();
+
+        return view('admin.umkm-detail', compact('setting', 'umkm'));
     }
 
     public function edit(string $umkm): View
     {
-        return view('admin.umkm-create', compact('umkm'));
+        $setting = setting::first();
+
+        return view('admin.umkm-create', compact('setting', 'umkm'));
     }
 }
+

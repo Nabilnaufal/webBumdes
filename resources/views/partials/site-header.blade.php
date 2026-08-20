@@ -1,6 +1,6 @@
 <header class="site-header">
     <div class="container nav-inner flex items-center justify-between gap-5 w-auto min-h-[66px] py-2.5 pr-[13px] pl-[18px] max-[640px]:min-h-14 max-[640px]:py-2 max-[640px]:px-2.5">
-        <a class="brand" href="{{ route('home') }}"><span class="brand-mark">DS</span><span>Unit & UMKM<small>Desa Sukamaju</small></span></a>
+        <a class="brand" href="{{ route('home') }}"><span class="brand-mark">DS</span><span>Unit & UMKM<small>{{ $setting->nama_desa ?? 'Desa Sukamaju' }}</small></span></a>
         <nav class="nav-links">
             <a @class(['active' => $activePage === 'home']) href="{{ route('home') }}">Home</a>
             <a @class(['active' => $activePage === 'units']) href="{{ route('units.index') }}">Unit Desa</a>

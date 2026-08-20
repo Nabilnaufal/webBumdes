@@ -16,7 +16,7 @@
   <div>
     <div class="kicker">Konten Lokal</div>
     <h1 class="text-2xl font-extrabold" style="color:var(--ink)">Kelola UMKM Desa</h1>
-    <p class="mt-1 text-sm" style="color:var(--muted)">Daftar usaha mikro, kecil, dan menengah mitra BUMDes Sukamaju.</p>
+    <p class="mt-1 text-sm" style="color:var(--muted)">Daftar usaha mikro, kecil, dan menengah mitra BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}.</p>
   </div>
   <div class="actions flex items-center gap-3">
     <a class="btn flex items-center gap-2" href="{{ route('admin.umkm.create') }}">

@@ -3,17 +3,23 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\setting;
 use Illuminate\Contracts\View\View;
 
 class AgendaController extends Controller
 {
     public function index(): View
     {
-        return view('admin.agenda');
+        $setting = setting::first();
+
+        return view('admin.agenda', compact('setting'));
     }
 
     public function create(): View
     {
-        return view('admin.agenda-form');
+        $setting = setting::first();
+
+        return view('admin.agenda-form', compact('setting'));
     }
 }
+

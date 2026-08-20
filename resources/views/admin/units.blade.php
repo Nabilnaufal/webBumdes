@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Unit Desa — Admin Sukamaju')
+@section('title', 'Kelola Unit Desa — Admin ' . ($setting->nama_desa ?? 'Sukamaju'))
 @section('active', 'units')
 
 @section('topbar')
@@ -14,7 +14,7 @@
 <div class="section-header flex items-end justify-between gap-6 mb-8 max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px]">
     <div>
         <div class="kicker">Kelembagaan</div>
-        <h1>Unit Desa Sukamaju</h1>
+        <h1>Unit {{ $setting->nama_desa ?? 'Desa Sukamaju' }}</h1>
         <p class="mt-2 text-sm text-[var(--muted)]">Kelola daftar lembaga, penanggung jawab, dan program kerja unit desa.</p>
     </div>
     <a class="btn flex items-center gap-2" href="{{ route('admin.units.create') }}">
@@ -30,11 +30,11 @@
     <div class="card overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-sm flex flex-col justify-between">
         <div>
             <div class="media relative h-[180px] w-full overflow-hidden">
-                <img class="w-full h-full object-cover saturate-[.95] brightness-[.88]" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="BUMDes Sukamaju">
+                <img class="w-full h-full object-cover saturate-[.95] brightness-[.88]" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}">
                 <span class="badge absolute left-3 top-3 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-2.5 py-1 text-xs font-bold rounded-full border border-white/20">Ekonomi</span>
             </div>
             <div class="card-body p-5">
-                <h3 class="text-lg font-bold text-[var(--ink)]">BUMDes Sukamaju</h3>
+                <h3 class="text-lg font-bold text-[var(--ink)]">BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}</h3>
                 <p class="text-xs font-semibold text-[var(--muted)] mt-1 flex items-center gap-1.5">
                     <i class="fa-solid fa-user-tie text-[var(--primary)]"></i> Ketua: Rizal Hidayat
                 </p>
@@ -56,11 +56,11 @@
     <div class="card overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-sm flex flex-col justify-between">
         <div>
             <div class="media relative h-[180px] w-full overflow-hidden">
-                <img class="w-full h-full object-cover saturate-[.95] brightness-[.88]" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop" alt="PKK Desa Sukamaju">
+                <img class="w-full h-full object-cover saturate-[.95] brightness-[.88]" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop" alt="PKK {{ $setting->nama_desa ?? 'Desa Sukamaju' }}">
                 <span class="badge absolute left-3 top-3 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-2.5 py-1 text-xs font-bold rounded-full border border-white/20">Sosial & Keluarga</span>
             </div>
             <div class="card-body p-5">
-                <h3 class="text-lg font-bold text-[var(--ink)]">PKK Desa Sukamaju</h3>
+                <h3 class="text-lg font-bold text-[var(--ink)]">PKK {{ $setting->nama_desa ?? 'Desa Sukamaju' }}</h3>
                 <p class="text-xs font-semibold text-[var(--muted)] mt-1 flex items-center gap-1.5">
                     <i class="fa-solid fa-user-tie text-[var(--primary)]"></i> Ketua: Sari Wulandari
                 </p>
@@ -134,11 +134,11 @@
     <div class="card overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-sm flex flex-col justify-between">
         <div>
             <div class="media relative h-[180px] w-full overflow-hidden">
-                <img class="w-full h-full object-cover saturate-[.95] brightness-[.88]" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=800&auto=format&fit=crop" alt="Gapoktan Sukamaju">
+                <img class="w-full h-full object-cover saturate-[.95] brightness-[.88]" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=800&auto=format&fit=crop" alt="Gapoktan {{ $setting->nama_desa ?? 'Sukamaju' }}">
                 <span class="badge absolute left-3 top-3 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-2.5 py-1 text-xs font-bold rounded-full border border-white/20">Pertanian</span>
             </div>
             <div class="card-body p-5">
-                <h3 class="text-lg font-bold text-[var(--ink)]">Gapoktan Sukamaju</h3>
+                <h3 class="text-lg font-bold text-[var(--ink)]">Gapoktan {{ $setting->nama_desa ?? 'Sukamaju' }}</h3>
                 <p class="text-xs font-semibold text-[var(--muted)] mt-1 flex items-center gap-1.5">
                     <i class="fa-solid fa-user-tie text-[var(--primary)]"></i> Ketua: Pak Sutrisno
                 </p>

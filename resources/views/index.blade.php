@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Unit Desa & UMKM — Desa Sukamaju')
+@section('title', 'Unit Desa & UMKM — ' . ($setting->nama_desa ?? 'Desa Sukamaju'))
 @section('active', 'home')
 
 @section('content')
@@ -8,7 +8,7 @@
     <div class="video-placeholder" aria-hidden="true"></div>
     <div class="container hero-content" data-aos="fade-up">
         <span class="eyebrow">Kelembagaan dan potensi warga</span>
-        <h1>Unit Desa & UMKM Sukamaju</h1>
+        <h1>Unit Desa & UMKM {{ $setting->nama_desa ?? 'Sukamaju' }}</h1>
         <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-[22px] max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
             <a class="btn secondary" href="{{ route('units.index') }}">Lihat Unit Desa</a>
             <a class="btn ghost" href="{{ route('umkm.index') }}">Jelajahi UMKM</a>
@@ -19,12 +19,12 @@
 <section class="section py-24 max-[640px]:py-[52px]">
     <div class="container split grid grid-cols-1 min-[961px]:grid-cols-[1.05fr_0.95fr] gap-7 min-[641px]:gap-14 items-center">
         <div class="photo overflow-hidden rounded-3xl shadow-2xl" data-aos="zoom-in">
-            <img class="w-full h-[400px] object-cover" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=900&auto=format&fit=crop" alt="Unit desa dan UMKM Sukamaju">
+            <img class="w-full h-[400px] object-cover" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=900&auto=format&fit=crop" alt="Unit desa dan UMKM {{ $setting->nama_desa ?? 'Sukamaju' }}">
         </div>
         <div>
             <div class="kicker">Satu pintu potensi</div>
             <h2>Ruang untuk unit desa dan usaha lokal.</h2>
-            <p class="mt-[18px]">Portal ini memusatkan informasi kelembagaan desa, program unit, daftar UMKM, dan produk warga agar mudah diakses publik serta dikelola secara efisien.</p>
+            <p class="mt-[18px]">{{ $setting->deskripsi ?? 'Portal ini memusatkan informasi kelembagaan desa, program unit, daftar UMKM, dan produk warga agar mudah diakses publik serta dikelola secara efisien.' }}</p>
         </div>
     </div>
 </section>
@@ -45,11 +45,11 @@
             <!-- BUMDes -->
             <a data-aos="fade-up" class="card unit-card overflow-hidden transition-transform duration-300 hover:-translate-y-1" href="{{ route('units.show', 'bumdes-sukamaju') }}">
                 <div class="media relative h-[190px] w-full overflow-hidden">
-                    <img class="w-full h-full object-cover saturate-[.95] brightness-[.88] transition-transform duration-500 hover:scale-105" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="BUMDes Sukamaju">
+                    <img class="w-full h-full object-cover saturate-[.95] brightness-[.88] transition-transform duration-500 hover:scale-105" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}">
                     <span class="badge absolute left-4 top-4 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-3 py-1 text-xs font-bold rounded-full border border-white/20">Ekonomi</span>
                 </div>
                 <div class="card-body p-[var(--panel-padding)] flex flex-col justify-between">
-                    <h3>BUMDes Sukamaju</h3>
+                    <h3>BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}</h3>
                     <p class="mt-[10px] text-sm text-[var(--muted)]">Mengelola usaha desa dan membuka lapangan kerja warga.</p>
                 </div>
             </a>
@@ -57,11 +57,11 @@
             <!-- PKK -->
             <a data-aos="fade-up" data-aos-delay="100" class="card unit-card overflow-hidden transition-transform duration-300 hover:-translate-y-1" href="{{ route('units.show', 'bumdes-sukamaju') }}">
                 <div class="media relative h-[190px] w-full overflow-hidden">
-                    <img class="w-full h-full object-cover saturate-[.95] brightness-[.88] transition-transform duration-500 hover:scale-105" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop" alt="PKK Desa">
+                    <img class="w-full h-full object-cover saturate-[.95] brightness-[.88] transition-transform duration-500 hover:scale-105" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop" alt="PKK {{ $setting->nama_desa ?? 'Desa Sukamaju' }}">
                     <span class="badge absolute left-4 top-4 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-3 py-1 text-xs font-bold rounded-full border border-white/20">Sosial & Keluarga</span>
                 </div>
                 <div class="card-body p-[var(--panel-padding)] flex flex-col justify-between">
-                    <h3>PKK Desa Sukamaju</h3>
+                    <h3>PKK {{ $setting->nama_desa ?? 'Desa Sukamaju' }}</h3>
                     <p class="mt-[10px] text-sm text-[var(--muted)]">Mendorong keluarga sehat, posyandu, dan kriya ibu-ibu.</p>
                 </div>
             </a>
@@ -88,7 +88,7 @@
         <div data-aos="fade-up" class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
             <div>
                 <div class="kicker">Dari warga untuk semua</div>
-                <h2>UMKM pilihan Sukamaju.</h2>
+                <h2>UMKM pilihan {{ $setting->nama_desa ?? 'Sukamaju' }}.</h2>
             </div>
             <a class="btn ghost" href="{{ route('umkm.index') }}">Jelajahi UMKM →</a>
         </div>

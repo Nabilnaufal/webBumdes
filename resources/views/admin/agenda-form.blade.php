@@ -51,7 +51,7 @@
             <!-- Lokasi Kegiatan -->
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-location-dot me-1 text-[var(--muted)]"></i> Lokasi Kegiatan</label>
-                <input class="input" placeholder="Contoh: Balai Desa Sukamaju / Gedung BUMDes Lt. 2">
+                <input class="input" placeholder="Contoh: Balai {{ $setting->nama_desa ?? 'Desa Sukamaju' }} / Gedung BUMDes Lt. 2">
             </div>
 
             <!-- Kategori -->
@@ -75,7 +75,7 @@
                 <label class="label"><i class="fa-solid fa-building me-1 text-[var(--muted)]"></i> Penyelenggara / Unit</label>
                 <select class="select">
                     <option>Pilih Unit Penyelenggara</option>
-                    <option selected>BUMDes Sukamaju</option>
+                    <option selected>BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}</option>
                     <option>PKK Desa</option>
                     <option>Karang Taruna</option>
                     <option>Posyandu</option>

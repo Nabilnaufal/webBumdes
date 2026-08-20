@@ -96,7 +96,7 @@
       <!-- Deskripsi Produk -->
       <div class="form-field col-span-full">
         <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Deskripsi & Keunggulan Produk</label>
-        <textarea class="textarea" placeholder="Tuliskan komposisi, rasa, varian, kemasan, atau cara penyimpanan...">{{ isset($product) ? 'Kopi arabika murni khas lereng gunung Sukamaju dengan aroma floral yang harum.' : '' }}</textarea>
+        <textarea class="textarea" placeholder="Tuliskan komposisi, rasa, varian, kemasan, atau cara penyimpanan...">{{ isset($product) ? 'Kopi arabika murni khas lereng gunung ' . ($setting->nama_desa ?? 'Sukamaju') . ' dengan aroma floral yang harum.' : '' }}</textarea>
       </div>
 
       <!-- Checkbox Unggulan Beranda -->

@@ -51,7 +51,7 @@
         <div>
             <h3 class="font-bold text-base mb-1" style="color:var(--ink)">Tentang Usaha</h3>
             <p class="text-sm leading-relaxed" style="color:var(--muted)">
-                Usaha olahan biji kopi asli lereng pegunungan Desa Sukamaju. Menghasilkan produk kopi bubuk arabika dan robusta pilihan serta varian drip bag praktis untuk kebutuhan sehari-hari warga maupun wisatawan.
+                Usaha olahan biji kopi asli lereng pegunungan {{ $setting->nama_desa ?? 'Desa Sukamaju' }}. Menghasilkan produk kopi bubuk arabika dan robusta pilihan serta varian drip bag praktis untuk kebutuhan sehari-hari warga maupun wisatawan.
             </p>
         </div>
     </div>
@@ -114,7 +114,7 @@
             <div class="p-4 flex-1 flex flex-col">
                 <h4 class="font-bold text-base" style="color:var(--ink)">Kopi Arabika Gayo (250g)</h4>
                 <p class="text-sm font-extrabold mt-1" style="color:var(--primary)">Rp85.000 <span class="text-xs font-normal" style="color:var(--muted)">/ pcs</span></p>
-                <p class="text-xs mt-2 line-clamp-2 flex-1" style="color:var(--muted)">Kopi arabika murni khas lereng gunung Sukamaju dengan aroma floral yang harum dan cita rasa nikmat.</p>
+                <p class="text-xs mt-2 line-clamp-2 flex-1" style="color:var(--muted)">Kopi arabika murni khas lereng gunung {{ $setting->nama_desa ?? 'Sukamaju' }} dengan aroma floral yang harum dan cita rasa nikmat.</p>
             </div>
             <div class="flex items-center justify-between p-3 border-t bg-gray-50/50" style="border-color:var(--line)">
                 <a href="{{ route('admin.products.edit', ['umkm' => 'kopi-lereng-sukamaju', 'product' => 'kopi-arabika-gayo']) }}" class="btn ghost !py-1 !px-2.5 !text-xs flex items-center gap-1">
@@ -162,7 +162,7 @@
             <div class="p-4 flex-1 flex flex-col">
                 <h4 class="font-bold text-base" style="color:var(--ink)">Kopi Robusta House Blend (500g)</h4>
                 <p class="text-sm font-extrabold mt-1" style="color:var(--primary)">Rp95.000 <span class="text-xs font-normal" style="color:var(--muted)">/ pcs</span></p>
-                <p class="text-xs mt-2 line-clamp-2 flex-1" style="color:var(--muted)">Racikan rasa manis karamel dan pait tebal robusta olahan petani Sukamaju.</p>
+                <p class="text-xs mt-2 line-clamp-2 flex-1" style="color:var(--muted)">Racikan rasa manis karamel dan pait tebal robusta olahan petani {{ $setting->nama_desa ?? 'Sukamaju' }}.</p>
             </div>
             <div class="flex items-center justify-between p-3 border-t bg-gray-50/50" style="border-color:var(--line)">
                 <a href="{{ route('admin.products.edit', ['umkm' => 'kopi-lereng-sukamaju', 'product' => 'kopi-robusta-house-blend']) }}" class="btn ghost !py-1 !px-2.5 !text-xs flex items-center gap-1">

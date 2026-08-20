@@ -1,6 +1,6 @@
 <aside class="admin-sidebar">
     <div>
-        <a class="brand" href="{{ route('admin.dashboard') }}"><span class="brand-mark">DS</span><span>Desa Marindal 2<small>Panel Admin</small></span></a>
+        <a class="brand" href="{{ route('admin.dashboard') }}"><span class="brand-mark">DS</span><span>{{ $setting->nama_desa ?? 'Desa Marindal 2' }}<small>Panel Admin</small></span></a>
         <nav class="admin-nav">
             <a @class(['active' => $activePage === 'dashboard']) href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-line me-2"></i> Dashboard</a>
             <a @class(['active' => $activePage === 'units']) href="{{ route('admin.units.index') }}"><i class="fa-solid fa-sitemap me-2"></i> Unit Desa</a>

@@ -3,22 +3,30 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\setting;
 use Illuminate\Contracts\View\View;
 
 class UnitDesaController extends Controller
 {
     public function index(): View
     {
-        return view('admin.units');
+        $setting = setting::first();
+
+        return view('admin.units', compact('setting'));
     }
 
     public function create(): View
     {
-        return view('admin.units-form');
+        $setting = setting::first();
+
+        return view('admin.units-form', compact('setting'));
     }
 
     public function edit(string $unit): View
     {
-        return view('admin.units-form', compact('unit'));
+        $setting = setting::first();
+
+        return view('admin.units-form', compact('setting', 'unit'));
     }
 }
+
