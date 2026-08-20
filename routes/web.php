@@ -1,19 +1,33 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
+use App\Http\Controllers\Admin\UmkmController as AdminUmkmController;
+use App\Http\Controllers\Admin\UnitDesaController as AdminUnitDesaController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\SiteController;
+use App\Http\Controllers\Public\AgendaController;
+use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\UmkmController;
+use App\Http\Controllers\Public\UnitDesaController;
 use Illuminate\Support\Facades\Route;
 
-Route::controller(SiteController::class)->group(function () {
-    Route::get('/', 'home')->name('home');
-    Route::get('/unit-desa', 'units')->name('units.index');
-    Route::get('/unit-desa/{unit}', 'unit')->name('units.show');
-    Route::get('/umkm', 'umkm')->name('umkm.index');
-    Route::get('/umkm/{umkm}', 'umkmDetail')->name('umkm.show');
-    Route::get('/umkm/{umkm}/produk/{product}', 'product')->name('products.show');
-    Route::get('/agenda', 'agenda')->name('agenda.index');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::controller(UnitDesaController::class)->group(function () {
+    Route::get('/unit-desa', 'index')->name('units.index');
+    Route::get('/unit-desa/{unit}', 'show')->name('units.show');
 });
+
+Route::controller(UmkmController::class)->group(function () {
+    Route::get('/umkm', 'index')->name('umkm.index');
+    Route::get('/umkm/{umkm}', 'show')->name('umkm.show');
+    Route::get('/umkm/{umkm}/produk/{product}', 'product')->name('products.show');
+});
+
+Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
@@ -25,19 +39,38 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth'])->prefix('admin')->as('admin.')->controller(AdminController::class)->group(function () {
-    Route::get('/', 'dashboard')->name('dashboard');
-    Route::get('/unit-desa', 'units')->name('units.index');
-    Route::get('/unit-desa/tambah', 'createUnit')->name('units.create');
-    Route::get('/unit-desa/{unit}/edit', 'editUnit')->name('units.edit');
-    Route::get('/umkm', 'umkm')->name('umkm.index');
-    Route::get('/umkm/tambah', 'createUmkm')->name('umkm.create');
-    Route::get('/umkm/{umkm}/produk/tambah', 'createProduct')->name('products.create');
-    Route::get('/users', 'users')->name('users.index');
-    Route::get('/users/tambah', 'createUser')->name('users.create');
-    Route::get('/agenda', 'agenda')->name('agenda.index');
-    Route::get('/agenda/tambah', 'createAgenda')->name('agenda.create');
-    Route::get('/pengaturan', 'settings')->name('settings');
+Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::controller(AdminUnitDesaController::class)->group(function () {
+        Route::get('/unit-desa', 'index')->name('units.index');
+        Route::get('/unit-desa/tambah', 'create')->name('units.create');
+        Route::get('/unit-desa/{unit}/edit', 'edit')->name('units.edit');
+    });
+
+    Route::controller(AdminUmkmController::class)->group(function () {
+        Route::get('/umkm', 'index')->name('umkm.index');
+        Route::get('/umkm/tambah', 'create')->name('umkm.create');
+        Route::get('/umkm/{umkm}', 'show')->name('umkm.show');
+        Route::get('/umkm/{umkm}/edit', 'edit')->name('umkm.edit');
+    });
+
+    Route::controller(AdminProductController::class)->group(function () {
+        Route::get('/umkm/{umkm}/produk/tambah', 'create')->name('products.create');
+        Route::get('/umkm/{umkm}/produk/{product}/edit', 'edit')->name('products.edit');
+    });
+
+    Route::controller(AdminUserController::class)->group(function () {
+        Route::get('/users', 'index')->name('users.index');
+        Route::get('/users/tambah', 'create')->name('users.create');
+    });
+
+    Route::controller(AdminAgendaController::class)->group(function () {
+        Route::get('/agenda', 'index')->name('agenda.index');
+        Route::get('/agenda/tambah', 'create')->name('agenda.create');
+    });
+
+    Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('settings');
 });
 
 require __DIR__.'/auth.php';

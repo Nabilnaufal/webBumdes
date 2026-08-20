@@ -13,10 +13,10 @@
     <div class="admin-shell grid grid-cols-1 min-[961px]:grid-cols-[260px_minmax(0,1fr)] min-h-screen">
         @include('partials.admin-sidebar', ['activePage' => trim($__env->yieldContent('active', ''))])
 
-        <main class="admin-main min-w-0">
+        <main class="admin-main min-w-0 pr-6 pl-2 max-[960px]:px-4">
             @yield('topbar')
 
-            <div class="admin-content pt-7.5 pr-7.5 pb-10 pl-4.5 max-[960px]:pt-5 max-[960px]:px-3 max-[960px]:pb-8.5">
+            <div class="admin-content pt-2 pb-10">
                 @include('partials.flash')
                 @yield('content')
             </div>
