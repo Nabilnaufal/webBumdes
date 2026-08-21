@@ -45,7 +45,10 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
     Route::controller(AdminUnitDesaController::class)->group(function () {
         Route::get('/unit-desa', 'index')->name('units.index');
         Route::get('/unit-desa/tambah', 'create')->name('units.create');
+        Route::post('/unit-desa', 'store')->name('units.store');
         Route::get('/unit-desa/{unit}/edit', 'edit')->name('units.edit');
+        Route::put('/unit-desa/{unit}', 'update')->name('units.update');
+        Route::delete('/unit-desa/{unit}', 'destroy')->name('units.destroy');
     });
 
     Route::controller(AdminUmkmController::class)->group(function () {
@@ -75,3 +78,4 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
