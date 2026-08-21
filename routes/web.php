@@ -54,8 +54,11 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
     Route::controller(AdminUmkmController::class)->group(function () {
         Route::get('/umkm', 'index')->name('umkm.index');
         Route::get('/umkm/tambah', 'create')->name('umkm.create');
+        Route::post('/umkm', 'store')->name('umkm.store');
         Route::get('/umkm/{umkm}', 'show')->name('umkm.show');
         Route::get('/umkm/{umkm}/edit', 'edit')->name('umkm.edit');
+        Route::put('/umkm/{umkm}', 'update')->name('umkm.update');
+        Route::delete('/umkm/{umkm}', 'destroy')->name('umkm.destroy');
     });
 
     Route::controller(AdminProductController::class)->group(function () {
