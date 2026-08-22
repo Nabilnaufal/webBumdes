@@ -8,10 +8,9 @@
             <a @class(['active' => $activePage === 'agenda']) href="{{ route('agenda.index') }}">Agenda</a>
             <a href="#">Profil Desa</a>
         </nav>
-        <a class="btn" href="{{ route('admin.dashboard') }}">Login Admin</a>
         <button class="menu-btn" data-menu aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu">☰</button>
     </div>
     <nav id="mobile-nav" class="mobile-panel container" data-mobile-panel>
-        <a href="{{ route('home') }}">Home</a><a href="{{ route('units.index') }}">Unit Desa</a><a href="{{ route('umkm.index') }}">UMKM</a><a href="{{ route('agenda.index') }}">Agenda</a><a href="#">Profil Desa</a><a href="{{ route('admin.dashboard') }}">Login Admin</a>
+        <a href="{{ route('home') }}">Home</a><a href="{{ route('units.index') }}">Unit Desa</a><a href="{{ route('umkm.index') }}">UMKM</a><a href="{{ route('agenda.index') }}">Agenda</a><a href="#">Profil Desa</a>
     </nav>
 </header>
