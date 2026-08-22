@@ -11,7 +11,19 @@
         <p>{{ $unit->deskripsi ?: 'Unit desa yang berperan dalam mengembangkan potensi dan pelayanan warga.' }}</p>
         @if ($unit->kontak)
             <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:mt-[22px]">
-                <a class="btn secondary" href="mailto:{{ $unit->kontak }}">Hubungi Unit</a>
+                @if (filter_var($unit->kontak, FILTER_VALIDATE_EMAIL))
+                    <a class="btn secondary flex items-center gap-2" href="mailto:{{ $unit->kontak }}">
+                        <i class="fa-solid fa-envelope"></i> Kirim Email
+                    </a>
+                @elseif (preg_match('/^[0-9\-\+\s]+$/', $unit->kontak))
+                    <a class="btn secondary flex items-center gap-2" href="https://wa.me/{{ preg_replace('/\D+/', '', $unit->kontak) }}" target="_blank" rel="noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i> Hubungi WhatsApp
+                    </a>
+                @else
+                    <span class="btn secondary flex items-center gap-2">
+                        <i class="fa-solid fa-address-book"></i> {{ $unit->kontak }}
+                    </span>
+                @endif
             </div>
         @endif
     </div>
@@ -21,16 +33,18 @@
     <div class="container detail-layout grid grid-cols-1 min-[961px]:grid-cols-[minmax(0,1fr)_340px] gap-[22px] min-[641px]:gap-[30px]">
         <article data-aos="fade-up">
             @if ($unit->foto)
-                <img class="w-full max-h-[420px] object-cover rounded-2xl mb-8" src="{{ asset('storage/' . $unit->foto) }}" alt="{{ $unit->nama }}">
+                <div class="rounded-2xl overflow-hidden mb-8 border" style="border-color:var(--line)">
+                    <img class="w-full max-h-[420px] object-cover" src="{{ asset('storage/' . $unit->foto) }}" alt="{{ $unit->nama }}">
+                </div>
             @endif
             <div class="kicker">Tentang unit</div>
             <h2>{{ $unit->nama }}</h2>
-            <p class="mt-[18px]">{{ $unit->deskripsi ?: 'Belum ada deskripsi unit desa.' }}</p>
+            <p class="mt-[18px] text-[var(--muted)] leading-relaxed">{{ $unit->deskripsi ?: 'Belum ada deskripsi unit desa.' }}</p>
 
             @if ($unit->program_kerja)
-                <div class="card card-body p-[var(--panel-padding)] mt-[30px]">
-                    <h3>Program kerja</h3>
-                    <ul class="list mt-[14px] grid gap-3 p-0 m-0 list-none [&_li]:flex [&_li]:gap-2.5 [&_li]:before:font-black [&_li]:before:text-[var(--primary)] [&_li]:before:content-['-']">
+                <div class="card card-body p-[var(--panel-padding)] mt-[30px] rounded-2xl bg-white border" style="border-color:var(--line)">
+                    <h3 class="font-extrabold text-lg flex items-center gap-2"><i class="fa-solid fa-list-check text-[var(--primary)]"></i> Program Kerja Utama</h3>
+                    <ul class="list mt-[14px] grid gap-3 p-0 m-0 list-none [&_li]:flex [&_li]:gap-2.5 [&_li]:before:font-black [&_li]:before:text-[var(--primary)] [&_li]:before:content-['✓']">
                         @foreach (preg_split('/\r\n|\r|\n/', $unit->program_kerja) as $program)
                             @if (trim($program))
                                 <li>{{ trim($program) }}</li>
@@ -42,22 +56,23 @@
         </article>
 
         <aside data-aos="fade-left" class="sidebar sticky top-28 self-start max-[960px]:static">
-            <div class="card card-body p-[var(--panel-padding)]">
+            <div class="card card-body p-[var(--panel-padding)] rounded-2xl bg-white border" style="border-color:var(--line)">
                 <div class="kicker">Informasi unit</div>
                 @if ($unit->penanggung_jawab)
-                    <h3>{{ $unit->penanggung_jawab }}</h3>
-                    <p class="mt-[8px]">Penanggung jawab</p>
+                    <h3 class="font-extrabold text-lg text-[var(--ink)] mt-1">{{ $unit->penanggung_jawab }}</h3>
+                    <p class="text-xs text-[var(--muted)] mt-1 flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-[var(--primary)]"></i> Ketua / Penanggung Jawab</p>
                 @endif
                 @if ($unit->kontak)
-                    <p class="mt-[18px]">{{ $unit->kontak }}</p>
+                    <div class="mt-4 pt-4 border-t" style="border-color:var(--line)">
+                        <span class="text-xs text-[var(--muted)] font-semibold">Kontak Informasi:</span>
+                        <p class="font-bold text-sm text-[var(--ink)] mt-0.5">{{ $unit->kontak }}</p>
+                    </div>
                 @endif
-                <a class="btn mt-[18px]" href="{{ route('units.index') }}">Kembali ke Unit Desa</a>
+                <a class="btn mt-[20px] w-full flex items-center justify-center gap-2" href="{{ route('units.index') }}">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Unit Desa
+                </a>
             </div>
         </aside>
     </div>
 </section>
 @endsection
-
-@push('modals')
-<div id="lightbox" class="modal" aria-hidden="true"><div class="modal-card"><button class="close" data-modal-close aria-label="Tutup">X</button><img id="lightbox-image" src="" alt=""></div></div>
-@endpush

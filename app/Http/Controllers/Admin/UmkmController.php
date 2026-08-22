@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\setting;
 use App\Models\Umkm;
+use App\Services\ImageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,12 +13,25 @@ use Illuminate\Support\Facades\Storage;
 
 class UmkmController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         $setting = setting::first();
-        $umkms = Umkm::query()->latest()->get();
+        $search  = $request->get('search', '');
+        $status  = $request->get('status', '');
 
-        return view('admin.umkm', compact('setting', 'umkms'));
+        $umkms = Umkm::query()
+            ->when($search, function ($q) use ($search) {
+                $q->where(function ($q2) use ($search) {
+                    $q2->where('nama', 'like', "%{$search}%")
+                        ->orWhere('kategori', 'like', "%{$search}%")
+                        ->orWhere('pemilik', 'like', "%{$search}%");
+                });
+            })
+            ->when($status, fn ($q) => $q->where('status', $status))
+            ->latest()
+            ->get();
+
+        return view('admin.umkm', compact('setting', 'umkms', 'search', 'status'));
     }
 
     public function create(): View
@@ -30,6 +44,7 @@ class UmkmController extends Controller
     public function show(Umkm $umkm): View
     {
         $setting = setting::first();
+        $umkm->load('products');
 
         return view('admin.umkm-detail', compact('setting', 'umkm'));
     }
@@ -46,7 +61,7 @@ class UmkmController extends Controller
         $data = $this->validatedData($request);
 
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('umkm', 'public');
+            $data['foto'] = ImageService::uploadAndConvertToWebp($request->file('foto'), 'umkm');
         }
 
         Umkm::create($data);
@@ -63,7 +78,7 @@ class UmkmController extends Controller
                 Storage::disk('public')->delete($umkm->foto);
             }
 
-            $data['foto'] = $request->file('foto')->store('umkm', 'public');
+            $data['foto'] = ImageService::uploadAndConvertToWebp($request->file('foto'), 'umkm');
         }
 
         $umkm->update($data);
@@ -85,15 +100,14 @@ class UmkmController extends Controller
     private function validatedData(Request $request): array
     {
         return $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kategori' => ['nullable', 'string', 'max:255'],
-            'pemilik' => ['nullable', 'string', 'max:255'],
-            'kontak' => ['nullable', 'string', 'max:255'],
-            'alamat' => ['nullable', 'string', 'max:255'],
+            'nama'      => ['required', 'string', 'max:255'],
+            'kategori'  => ['nullable', 'string', 'max:255'],
+            'pemilik'   => ['nullable', 'string', 'max:255'],
+            'kontak'    => ['nullable', 'string', 'max:255'],
+            'alamat'    => ['nullable', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'status' => ['required', 'in:Aktif,Draft,Non-Aktif'],
+            'foto'      => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'status'    => ['required', 'in:Aktif,Draft,Non-Aktif'],
         ]);
     }
 }
-

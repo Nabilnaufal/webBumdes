@@ -5,19 +5,23 @@
 
 @section('topbar')
 <header class="admin-topbar">
-    <a href="{{ route('admin.units.index') }}">← Kembali ke Unit Desa</a>
-    <strong><i class="fa-solid fa-sitemap me-1"></i> {{ isset($unit) ? 'Edit Unit Desa' : 'Tambah Unit Desa Baru' }}</strong>
+    <a href="{{ route('admin.units.index') }}" class="flex items-center gap-1 text-sm font-bold text-[var(--primary)]">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Unit Desa
+    </a>
+    <strong><i class="fa-solid fa-building-flag me-1"></i> {{ isset($unit) ? 'Edit Unit Desa' : 'Tambah Unit Desa Baru' }}</strong>
 </header>
 @endsection
 
 @section('content')
-<div class="card card-body p-[var(--panel-padding)]">
+<div class="w-full card card-body p-[var(--panel-padding)] rounded-2xl bg-white border" style="border-color:var(--line)">
     <div class="kicker">Kelembagaan</div>
-    <h1><i class="fa-solid fa-building-flag me-2"></i> {{ isset($unit) ? 'Edit Profil Unit Desa' : 'Tambah Unit Desa Baru' }}</h1>
+    <h1 class="text-2xl font-extrabold" style="color:var(--ink)"><i class="fa-solid fa-building-flag me-2 text-[var(--primary)]"></i> {{ isset($unit) ? 'Edit Profil Unit Desa' : 'Tambah Unit Desa Baru' }}</h1>
+    <p class="mt-1 text-sm mb-6" style="color:var(--muted)">Lengkapi rincian penanggung jawab, program kerja, dan profil unit desa.</p>
 
     @if ($errors->any())
-        <div class="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
-            <ul class="list-disc pl-5">
+        <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            <strong class="font-bold">Terjadi kesalahan input:</strong>
+            <ul class="mt-1 list-disc pl-5">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -25,15 +29,15 @@
         </div>
     @endif
 
-    <form class="mt-[26px]" method="POST" action="{{ isset($unit) ? route('admin.units.update', $unit) : route('admin.units.store') }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ isset($unit) ? route('admin.units.update', $unit) : route('admin.units.store') }}" enctype="multipart/form-data">
         @csrf
         @if (isset($unit))
             @method('PUT')
         @endif
 
-        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-[18px]">
+        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-4">
             <div class="form-field">
-                <label class="label" for="nama"><i class="fa-solid fa-sitemap me-1 text-[var(--muted)]"></i> Nama Unit Desa</label>
+                <label class="label" for="nama"><i class="fa-solid fa-sitemap me-1 text-[var(--muted)]"></i> Nama Unit Desa <span class="text-red-500">*</span></label>
                 <input id="nama" name="nama" class="input" placeholder="Contoh: BUMDes {{ $setting->nama_desa ?? 'Sukamaju' }}" value="{{ old('nama', $unit->nama ?? '') }}" required>
             </div>
 
@@ -57,13 +61,20 @@
                 <input id="kontak" name="kontak" class="input" placeholder="Contoh: 0812-3456-7890 / email@desa.id" value="{{ old('kontak', $unit->kontak ?? '') }}">
             </div>
 
+            <!-- Foto Sampul Unit Desa dengan Pratinjau Langsung -->
             <div class="form-field full min-[641px]:col-span-2">
                 <label class="label" for="foto"><i class="fa-solid fa-image me-1 text-[var(--muted)]"></i> Foto Sampul Unit Desa</label>
-                <input id="foto" name="foto" class="input" type="file" accept=".jpg,.jpeg,.png,.webp">
-                @if (isset($unit) && $unit->foto)
-                    <p class="mt-2 text-sm text-[var(--muted)]">Foto saat ini: {{ $unit->foto }}</p>
-                @endif
-                <p class="mt-2 text-xs text-[var(--muted)]">Format JPG, PNG, atau WEBP. Maksimal 2MB.</p>
+                <div class="flex items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
+                    <div class="w-20 h-20 rounded-xl overflow-hidden border bg-white flex items-center justify-center shrink-0">
+                        <img id="unit-preview" src="{{ isset($unit) && $unit->foto ? asset('storage/' . $unit->foto) : '' }}" class="preview-img w-full h-full object-cover {{ isset($unit) && $unit->foto ? '' : 'hidden' }}">
+                        <i id="unit-placeholder" class="fa-solid fa-building-flag text-3xl text-slate-300 placeholder-box {{ isset($unit) && $unit->foto ? 'hidden' : '' }}"></i>
+                    </div>
+                    <div class="text-xs text-[var(--muted)]">
+                        <p class="font-bold text-[var(--ink)] mb-1">Pratinjau Foto Sampul Unit</p>
+                        <p>Format JPG, PNG, atau WEBP. Maksimal 2MB.</p>
+                    </div>
+                </div>
+                <input id="foto" name="foto" class="input" type="file" accept="image/*" data-preview="#unit-preview" data-placeholder="#unit-placeholder">
             </div>
 
             <div class="form-field full min-[641px]:col-span-2">

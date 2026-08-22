@@ -92,63 +92,35 @@ document.addEventListener("DOMContentLoaded", () => {
     top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
-  $$("[data-carousel]").forEach((carousel) => {
-    const slides = $$("[data-carousel-slide]", carousel);
-    const dots = $$("[data-carousel-dot]", carousel);
-    const prev = $("[data-carousel-prev]", carousel);
-    const next = $("[data-carousel-next]", carousel);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let active = slides.findIndex((slide) => slide.classList.contains("active"));
-    let timer;
-
-    if (!slides.length) return;
-    if (active < 0) active = 0;
-
-    const show = (index) => {
-      active = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const selected = slideIndex === active;
-        slide.classList.toggle("active", selected);
-        slide.setAttribute("aria-hidden", String(!selected));
-      });
-      dots.forEach((dot, dotIndex) => {
-        const selected = dotIndex === active;
-        dot.classList.toggle("active", selected);
-        dot.setAttribute("aria-current", String(selected));
-      });
-    };
-
-    const stop = () => {
-      if (timer) window.clearInterval(timer);
-    };
-
-    const start = () => {
-      if (reducedMotion || slides.length < 2) return;
-      stop();
-      timer = window.setInterval(() => show(active + 1), 5200);
-    };
-
-    prev?.addEventListener("click", () => {
-      show(active - 1);
-      start();
-    });
-    next?.addEventListener("click", () => {
-      show(active + 1);
-      start();
-    });
-    dots.forEach((dot, index) =>
-      dot.addEventListener("click", () => {
-        show(index);
-        start();
-      })
-    );
-    carousel.addEventListener("pointerenter", stop);
-    carousel.addEventListener("pointerleave", start);
-    carousel.addEventListener("focusin", stop);
-    carousel.addEventListener("focusout", start);
-
-    show(active);
-    start();
+  // Live Image Preview Handler for All File Uploads
+  document.addEventListener("change", (event) => {
+    const input = event.target;
+    if (input && input.type === "file" && input.files && input.files[0]) {
+      const file = input.files[0];
+      if (file.type.startsWith("image/")) {
+        const previewTarget = input.dataset.preview 
+          ? document.querySelector(input.dataset.preview) 
+          : input.closest(".form-field")?.querySelector("img.preview-img");
+          
+        const placeholderTarget = input.dataset.placeholder 
+          ? document.querySelector(input.dataset.placeholder) 
+          : input.closest(".form-field")?.querySelector(".placeholder-box");
+        
+        if (previewTarget) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewTarget.src = e.target.result;
+            previewTarget.classList.remove("hidden");
+            previewTarget.style.display = "block";
+            if (placeholderTarget) {
+              placeholderTarget.classList.add("hidden");
+              placeholderTarget.style.display = "none";
+            }
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
   });
 
   if (window.AOS) {

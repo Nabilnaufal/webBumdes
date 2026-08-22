@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Agenda Kegiatan — ' . ($setting->nama_desa ?? 'Desa Sukamaju'))
+@section('title', 'Agenda Kegiatan — ' . ($setting->nama_desa ?? 'Desa Marindal 2'))
 @section('active', 'agenda')
 
 @section('content')
@@ -11,73 +11,115 @@
 <section class="page-hero" data-aos="fade-up">
     <div class="container">
         <div class="kicker">Jadwal & Kegiatan</div>
-        <h1>Agenda {{ $setting->nama_desa ?? 'Desa Sukamaju' }}</h1>
+        <h1>Agenda {{ $setting->nama_desa ?? 'Desa Marindal 2' }}</h1>
         <p>Rapat, pelatihan, panen, dan berbagai kegiatan BUMDes dan unit desa lainnya yang bisa diikuti warga.</p>
     </div>
 </section>
 
-<section class="section py-4">
-    <div class="container flex flex-wrap items-center gap-2">
-        <button class="btn text-xs">Semua Kegiatan</button>
-        <button class="btn ghost text-xs">Akan Datang</button>
-        <button class="btn ghost text-xs">Berlangsung</button>
-        <button class="btn ghost text-xs">Selesai</button>
+{{-- Search & Filter Bar --}}
+<section class="py-6 max-[640px]:py-4">
+    <div class="container">
+        <form method="GET" action="{{ route('agenda.index') }}" class="flex flex-wrap items-center gap-3 max-[640px]:flex-col max-[640px]:items-stretch">
+            <div class="relative flex-1 min-w-[220px]">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] text-sm pointer-events-none z-10"></i>
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari agenda, lokasi, atau penyelenggara..."
+                       class="input !pl-10 w-full" autocomplete="off">
+            </div>
+            @if ($kategoriList->isNotEmpty())
+                <select name="kategori" class="select !w-auto min-w-[150px]">
+                    <option value="">Semua Kategori</option>
+                    @foreach ($kategoriList as $kat)
+                        <option value="{{ $kat }}" @selected($kategori === $kat)>{{ $kat }}</option>
+                    @endforeach
+                </select>
+            @endif
+            <button type="submit" class="btn flex items-center gap-2 px-5 py-3 text-sm rounded-xl">
+                <i class="fa-solid fa-magnifying-glass"></i> Cari
+            </button>
+            @if ($search || $kategori)
+                <a href="{{ route('agenda.index') }}" class="btn ghost flex items-center gap-1.5 px-4 py-3 text-sm rounded-xl">
+                    <i class="fa-solid fa-xmark"></i> Hapus
+                </a>
+            @endif
+        </form>
+
+        @if ($search || $kategori)
+            <p class="text-sm mt-3" style="color:var(--muted)">
+                Menampilkan <strong>{{ $agendas->count() }}</strong> agenda
+                @if ($search) untuk "<strong style="color:var(--ink)">{{ $search }}</strong>"@endif
+                @if ($kategori) · Kategori: <strong style="color:var(--ink)">{{ $kategori }}</strong>@endif
+            </p>
+        @endif
     </div>
 </section>
 
-@php
-$agendas = [
-    ['img'=>'photo-1560472354-b33ff0c44a43','cat'=>'Rapat',      'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Sabtu, 24 Agustus 2026 · 09.00 WIB',       'judul'=>'Rapat Koordinasi Pengurus BUMDes Kuartal III',     'desc'=>'Evaluasi pencapaian program, penyusunan RAB, dan pembahasan pengembangan unit pertokoan desa.','loc'=>'Balai ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
-    ['img'=>'photo-1605000797499-95a51c5269ae','cat'=>'Panen',    'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Minggu, 1 September 2026 · 06.00 WIB',      'judul'=>'Panen Raya Gabungan Kelompok Tani Gapoktan',       'desc'=>'Panen serentak padi sawah musim tanam ketiga bersama warga, diikuti distribusi ke koperasi desa.','loc'=>'Sawah Blok B – Dusun Mekar'],
-    ['img'=>'photo-1552664730-d307ca884978','cat'=>'Pelatihan',  'status'=>'Berlangsung','sc'=>'#3b82f6','tgl'=>'Senin–Rabu, 18–20 Agustus 2026 · 08.00 WIB', 'judul'=>'Pelatihan Digital Marketing untuk Pelaku UMKM',    'desc'=>'Workshop intensif pemasaran digital, foto produk, dan pengelolaan toko online bagi mitra UMKM BUMDes.','loc'=>'Gedung BUMDes Lt. 2'],
-    ['img'=>'photo-1488521787991-ed7bbaae773c','cat'=>'Kesehatan','status'=>'Selesai',    'sc'=>'#94a3b8','tgl'=>'Rabu, 7 Agustus 2026 · 07.30 WIB',          'judul'=>'Posyandu Balita & Ibu Hamil Bulan Agustus',        'desc'=>'Pemeriksaan berat badan, imunisasi rutin, dan konsultasi gizi ibu hamil dan ibu menyusui.','loc'=>'Polindes ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
-    ['img'=>'photo-1517245386807-bb43f82c33c4','cat'=>'Musyawarah','status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Jumat, 5 September 2026 · 19.30 WIB',     'judul'=>'Musyawarah Desa: Pembangunan Jalan Usaha Tani',    'desc'=>'Musdes membahas prioritas pembangunan jalan usaha tani dan anggaran Dana Desa Tahap II 2026.','loc'=>'Balai ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
-    ['img'=>'photo-1533900298318-6b8da08a523e','cat'=>'Pameran',  'status'=>'Akan Datang','sc'=>'#16a34a','tgl'=>'Sabtu–Minggu, 20–21 September 2026 · 08.00 WIB','judul'=>'Bazaar & Pameran Produk UMKM ' . ($setting->nama_desa ?? 'Desa Sukamaju'),'desc'=>'Ajang promosi produk lokal: kopi, kerajinan, olahan pangan, dan kuliner khas warga desa.','loc'=>'Lapangan ' . ($setting->nama_desa ?? 'Desa Sukamaju')],
-];
-@endphp
-
-<section class="section py-14 max-[640px]:py-10">
-    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px">
-
-        @foreach($agendas as $i => $ag)
-        <a data-aos="fade-up" data-aos-delay="{{ $i * 100 }}" href="#"
-           class="rounded-2xl overflow-hidden flex flex-col border transition-transform duration-300 hover:-translate-y-1"
-           style="background:var(--paper);border-color:var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06);text-decoration:none;color:inherit">
-
-            {{-- Media --}}
-            <div class="relative h-[200px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                     style="filter:saturate(.92) brightness(.82)"
-                     src="https://images.unsplash.com/{{ $ag['img'] }}?q=80&w=800&auto=format&fit=crop"
-                     alt="{{ $ag['judul'] }}">
-                {{-- Kiri: kategori --}}
-                <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1"
-                      style="top:10px;left:10px;background:rgba(8,24,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">
-                    {{ $ag['cat'] }}
-                </span>
-                {{-- Kanan: status --}}
-                <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1"
-                      style="top:10px;right:10px;background:{{ $ag['sc'] }}">
-                    {{ $ag['status'] }}
-                </span>
+<section class="section py-6 max-[640px]:py-4">
+    <div class="container">
+        @if ($agendas->isEmpty())
+            <div class="card p-8 text-center text-[var(--muted)] rounded-2xl bg-white border" style="border-color:var(--line)">
+                <i class="fa-solid fa-calendar-xmark text-3xl mb-2 text-[var(--primary)]"></i>
+                @if ($search || $kategori)
+                    <p class="font-bold text-sm text-[var(--ink)]">Tidak ada agenda yang cocok</p>
+                    <p class="text-xs mt-1 mb-4">Coba kata kunci atau kategori yang berbeda.</p>
+                    <a href="{{ route('agenda.index') }}" class="btn ghost inline-flex items-center gap-1.5 text-sm px-4 py-2">
+                        <i class="fa-solid fa-xmark"></i> Lihat Semua Agenda
+                    </a>
+                @else
+                    <p class="font-bold text-sm text-[var(--ink)]">Belum Ada Agenda Publik</p>
+                    <p class="text-xs mt-1" style="color:var(--muted)">Agenda kegiatan desa terbaru akan ditampilkan di halaman ini.</p>
+                @endif
             </div>
+        @else
+            <div class="grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-3 gap-6">
+                @foreach($agendas as $i => $ag)
+                    <div data-aos="fade-up" data-aos-delay="{{ $i * 100 }}"
+                       class="rounded-2xl overflow-hidden flex flex-col border transition-transform duration-300 hover:-translate-y-1 bg-white"
+                       style="border-color:var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06)">
 
-            {{-- Body --}}
-            <div class="p-5 flex flex-col flex-1">
-                <p class="text-xs font-bold mb-1.5 flex items-center gap-1.5" style="color:var(--primary)">
-                    <i class="fa-solid fa-calendar-day"></i> {{ $ag['tgl'] }}
-                </p>
-                <h3 class="text-lg font-extrabold leading-snug" style="color:var(--ink)">{{ $ag['judul'] }}</h3>
-                <p class="text-sm mt-2 flex-1 line-clamp-2" style="color:var(--muted)">{{ $ag['desc'] }}</p>
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mt-3 self-start"
-                      style="background:rgba(47,107,58,.1);color:var(--primary)">
-                    <i class="fa-solid fa-location-dot"></i> {{ $ag['loc'] }}
-                </span>
+                        {{-- Media --}}
+                        <div class="relative h-[200px] overflow-hidden bg-slate-900/10">
+                            <img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 style="filter:saturate(.92) brightness(.82)"
+                                 src="{{ $ag->foto ? asset('storage/' . $ag->foto) : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=800&auto=format&fit=crop' }}"
+                                 alt="{{ $ag->judul }}">
+
+                            @if ($ag->kategori)
+                                <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1"
+                                      style="top:10px;left:10px;background:rgba(8,24,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">
+                                    {{ $ag->kategori }}
+                                </span>
+                            @endif
+
+                            <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1
+                                {{ $ag->status === 'Akan Datang' ? 'bg-emerald-600' : ($ag->status === 'Berlangsung' ? 'bg-blue-600' : ($ag->status === 'Selesai' ? 'bg-slate-600' : 'bg-rose-600')) }}"
+                                style="top:10px;right:10px">
+                                {{ $ag->status }}
+                            </span>
+                        </div>
+
+                        {{-- Body --}}
+                        <div class="p-5 flex flex-col flex-1 justify-between">
+                            <div>
+                                @if ($ag->tanggal_mulai)
+                                    <p class="text-xs font-bold mb-1.5 flex items-center gap-1.5" style="color:var(--primary)">
+                                        <i class="fa-solid fa-calendar-day"></i> {{ $ag->tanggal_mulai->translatedFormat('d F Y') }} @if($ag->jam_mulai) · {{ $ag->jam_mulai }} @endif
+                                    </p>
+                                @endif
+                                <h3 class="text-lg font-extrabold leading-snug" style="color:var(--ink)">{{ $ag->judul }}</h3>
+                                <p class="text-sm mt-2 line-clamp-3" style="color:var(--muted)">{{ $ag->deskripsi ?: 'Tidak ada rincian deskripsi kegiatan.' }}</p>
+                            </div>
+
+                            @if ($ag->lokasi)
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mt-4 self-start"
+                                      style="background:rgba(47,107,58,.1);color:var(--primary)">
+                                    <i class="fa-solid fa-location-dot"></i> {{ $ag->lokasi }}
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
             </div>
-
-        </a>
-        @endforeach
-
+        @endif
     </div>
 </section>
 
@@ -88,7 +130,7 @@ $agendas = [
             <h2>Usulkan kegiatan untuk desa.</h2>
             <p class="mt-3.5">Hubungi pengurus BUMDes atau perangkat desa untuk mendaftarkan kegiatan unit / komunitas Anda di agenda desa.</p>
             <div class="flex flex-wrap items-center gap-3 mt-7">
-                <a class="btn secondary" href="https://wa.me/628123456789" target="_blank" rel="noreferrer">
+                <a class="btn secondary" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $setting->telepon ?? '628123456789') }}" target="_blank" rel="noreferrer">
                     Hubungi via WhatsApp
                 </a>
             </div>
