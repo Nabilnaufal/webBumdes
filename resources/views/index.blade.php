@@ -7,7 +7,7 @@
     <section class="hero video-hero overflow-hidden relative min-h-[500px]">
         {{-- YouTube Background Video --}}
         <iframe class="absolute inset-0 w-full h-full object-cover scale-150 pointer-events-none"
-            src="https://www.youtube.com/embed/sh7ri8gygg8?autoplay=1&mute=1&loop=1&playlist=sh7ri8gygg8&controls=0&showinfo=0&rel=0&enablejsapi=1"
+           src="https://www.youtube.com/embed/nQEvOI4Xib8?si=isNxXRNgEMGg_-VL" 
             title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen></iframe>
@@ -53,7 +53,7 @@
             function openVideoModal() {
                 const modal = document.getElementById('videoModal');
                 const iframe = document.getElementById('modalYoutubeIframe');
-                iframe.src = "https://www.youtube.com/embed/sh7ri8gygg8?autoplay=1&rel=0";
+                iframe.src="https://www.youtube.com/embed/nQEvOI4Xib8?si=isNxXRNgEMGg_-VL" ;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
             }

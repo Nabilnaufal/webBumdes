@@ -11,8 +11,8 @@
 <section class="section py-24 max-[640px]:py-[52px]">
     <div class="container detail-layout grid grid-cols-1 min-[961px]:grid-cols-[minmax(0,1fr)_340px] gap-[22px] min-[641px]:gap-[30px]">
         <div>
-            <div class="photo rounded-2xl overflow-hidden border" style="border-color:var(--line)" data-aos="zoom-in">
-                <img src="{{ $product->foto ? asset('storage/' . $product->foto) : 'https://placehold.co/1000x780/d9ead5/1b4332?text=' . urlencode($product->nama) }}" alt="{{ $product->nama }}" class="w-full object-cover">
+            <div class="photo rounded-2xl overflow-hidden border bg-white" style="border-color:var(--line); width: 100%;" data-aos="zoom-in">
+                <img src="{{ $product->foto ? asset('storage/' . $product->foto) : 'https://placehold.co/1000x780/d9ead5/1b4332?text=' . urlencode($product->nama) }}" alt="{{ $product->nama }}" style="display: block; width: 100%; height: auto;">
             </div>
         </div>
         <aside data-aos="fade-left" class="sidebar sticky top-28 self-start max-[960px]:static">
@@ -27,7 +27,7 @@
                 @endif
             </p>
             <p class="mt-[18px] text-[var(--muted)] leading-relaxed">{{ $product->deskripsi ?: 'Tidak ada deskripsi produk.' }}</p>
-            
+
             <div data-aos="fade-up" class="card card-body mt-[24px] p-[var(--panel-padding)]">
                 <h3>Diproduksi oleh</h3>
                 <p class="mt-[8px] font-bold text-lg text-[var(--ink)]">{{ $umkm->nama }}</p>
