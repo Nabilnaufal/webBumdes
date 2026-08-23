@@ -30,12 +30,12 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::firstOrCreate(
+        User::updateOrCreate(
             ['email' => 'superadmin@desamarindal2.id'],
             [
                 'name' => 'Super Admin',
                 'role' => 'superadmin',
-                'password' => bcrypt('password'),
+                'password' => 'password',
             ]
         );
 

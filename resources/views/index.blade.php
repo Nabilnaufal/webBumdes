@@ -7,7 +7,7 @@
     <section class="hero video-hero overflow-hidden relative min-h-[500px]">
         {{-- YouTube Background Video --}}
         <iframe class="absolute inset-0 w-full h-full object-cover scale-150 pointer-events-none"
-           src="https://www.youtube.com/embed/nQEvOI4Xib8?si=isNxXRNgEMGg_-VL" 
+           src="https://www.youtube.com/embed/nQEvOI4Xib8?si=isNxXRNgEMGg_-VL"
             title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen></iframe>
