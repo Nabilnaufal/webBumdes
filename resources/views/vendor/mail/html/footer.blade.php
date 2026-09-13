@@ -7,7 +7,7 @@
 {{ Illuminate\Mail\Markdown::parse($slot) }}
 </p>
 <p style="color: #9cb099; font-size: 11px; margin: 0; text-align: center;">
-Pesan ini dikirim secara otomatis oleh Sistem Portal Resmi {{ config('app.name', 'Desa Marindal 2') }}. Mohon tidak membalas email ini secara langsung.
+Pesan ini dikirim secara otomatis oleh Sistem Portal Resmi {{ config('app.name', 'Bumdes Desa Marindal') }}. Mohon tidak membalas email ini secara langsung.
 </p>
 </td>
 </tr>

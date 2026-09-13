@@ -5,7 +5,7 @@
 
 @section('topbar')
 <header class="admin-topbar">
-    <a href="{{ route('admin.users.index') }}" class="flex items-center gap-1 text-sm font-bold text-[var(--primary)]">
+    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-1 text-sm font-bold text-[var(--primary)]">
         <i class="fa-solid fa-arrow-left"></i> Kembali ke Users
     </a>
     <strong><i class="fa-solid fa-gear me-1"></i> Pengaturan Situs</strong>
@@ -29,14 +29,14 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.settings.update') }}" method="POST">
+    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
         <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-4">
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-building-columns me-1 text-[var(--muted)]"></i> Nama Desa / Institusi <span class="text-red-500">*</span></label>
-                <input name="nama_desa" class="input" value="{{ old('nama_desa', $setting->nama_desa ?? 'Desa Marindal 2') }}" required>
+                <input name="nama_desa" class="input" value="{{ old('nama_desa', $setting->nama_desa ?? 'Bumdes Desa Marindal') }}" required>
             </div>
 
             <div class="form-field">
@@ -51,8 +51,15 @@
 
             <div class="form-field full col-span-full">
                 <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Deskripsi Singkat Portal Desa</label>
-                <textarea class="textarea" name="deskripsi" rows="4">{{ old('deskripsi', $setting->deskripsi ?? 'Portal resmi Unit Desa & UMKM Desa Marindal 2') }}</textarea>
+                <textarea class="textarea" name="deskripsi" rows="4">{{ old('deskripsi', $setting->deskripsi ?? 'Portal resmi Bumdes Desa Marindal dan UMKM lokal.') }}</textarea>
             </div>
+            <div class="form-field"><label class="label">Logo Bumdes</label><input name="logo" type="file" accept="image/*" class="input">@if($setting->logo)<img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo" class="mt-3 h-16 w-16 object-contain">@endif</div>
+            <div class="form-field"><label class="label">TikTok URL</label><input name="tiktok_url" type="url" class="input" value="{{ old('tiktok_url', $setting->tiktok_url ?? '') }}" placeholder="https://www.tiktok.com/@akun"></div>
+            <div class="form-field"><label class="label">Username TikTok</label><input name="tiktok_username" class="input" value="{{ old('tiktok_username', $setting->tiktok_username ?? '') }}" placeholder="@akun_tiktok"></div>
+            <div class="form-field"><label class="label">Facebook URL</label><input name="facebook_url" type="url" class="input" value="{{ old('facebook_url', $setting->facebook_url ?? '') }}" placeholder="https://facebook.com/akun"></div>
+            <div class="form-field"><label class="label">Username Facebook</label><input name="facebook_username" class="input" value="{{ old('facebook_username', $setting->facebook_username ?? '') }}" placeholder="Nama Halaman Facebook"></div>
+            <div class="form-field"><label class="label">Instagram URL</label><input name="instagram_url" type="url" class="input" value="{{ old('instagram_url', $setting->instagram_url ?? '') }}" placeholder="https://instagram.com/akun"></div>
+            <div class="form-field"><label class="label">Username Instagram</label><input name="instagram_username" class="input" value="{{ old('instagram_username', $setting->instagram_username ?? '') }}" placeholder="@akun_instagram"></div>
         </div>
 
         <div class="mt-7">

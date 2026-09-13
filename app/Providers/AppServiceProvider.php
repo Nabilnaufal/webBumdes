@@ -43,10 +43,10 @@ class AppServiceProvider extends ServiceProvider
                 'email' => $notifiable->getEmailForPasswordReset(),
             ], false));
 
-            $namaDesa = 'Desa Marindal 2';
+            $namaDesa = 'Bumdes Desa Marindal';
             try {
                 if (Schema::hasTable('settings')) {
-                    $namaDesa = setting::first()?->nama_desa ?? 'Desa Marindal 2';
+                    $namaDesa = setting::first()?->nama_desa ?? 'Bumdes Desa Marindal';
                 }
             } catch (\Throwable $e) {}
 
@@ -63,10 +63,10 @@ class AppServiceProvider extends ServiceProvider
 
         // Custom Formal Email Notification for Email Verification
         VerifyEmail::toMailUsing(function ($notifiable, $url) {
-            $namaDesa = 'Desa Marindal 2';
+            $namaDesa = 'Bumdes Desa Marindal';
             try {
                 if (Schema::hasTable('settings')) {
-                    $namaDesa = setting::first()?->nama_desa ?? 'Desa Marindal 2';
+                    $namaDesa = setting::first()?->nama_desa ?? 'Bumdes Desa Marindal';
                 }
             } catch (\Throwable $e) {}
 

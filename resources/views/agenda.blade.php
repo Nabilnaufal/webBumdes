@@ -1,18 +1,18 @@
 @extends('layouts.public')
 
-@section('title', 'Agenda Kegiatan — ' . ($setting->nama_desa ?? 'Desa Marindal 2'))
+@section('title', 'Berita Bumdesa — ' . ($setting->nama_desa ?? 'Bumdes Desa Marindal'))
 @section('active', 'agenda')
 
 @section('content')
 <div class="container breadcrumb pt-[34px] pb-2.5 text-[0.86rem] text-[var(--muted)] max-[640px]:pt-6 max-[640px]:pb-2 [&_a]:font-extrabold [&_a]:text-[var(--primary)]">
-    <a href="{{ route('home') }}">Home</a> / Agenda
+    <a href="{{ route('home') }}">Home</a> / Berita Bumdesa
 </div>
 
 <section class="page-hero" data-aos="fade-up">
     <div class="container">
-        <div class="kicker">Jadwal & Kegiatan</div>
-        <h1>Agenda {{ $setting->nama_desa ?? 'Desa Marindal 2' }}</h1>
-        <p>Rapat, pelatihan, panen, dan berbagai kegiatan BUMDes dan unit desa lainnya yang bisa diikuti warga.</p>
+        <div class="kicker">Kabar Bumdesa</div>
+        <h1>Berita Bumdesa {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}</h1>
+        <p>Informasi penjualan harian, perkembangan usaha, dan UMKM baru yang bergabung bersama Bumdesa.</p>
     </div>
 </section>
 
@@ -22,7 +22,7 @@
         <form method="GET" action="{{ route('agenda.index') }}" class="flex flex-wrap items-center gap-3 max-[640px]:flex-col max-[640px]:items-stretch">
             <div class="relative flex-1 min-w-[220px]">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] text-sm pointer-events-none z-10"></i>
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari agenda, lokasi, atau penyelenggara..."
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari berita atau sumber berita..."
                        class="input !pl-10 w-full" autocomplete="off">
             </div>
             @if ($kategoriList->isNotEmpty())
@@ -45,7 +45,7 @@
 
         @if ($search || $kategori)
             <p class="text-sm mt-3" style="color:var(--muted)">
-                Menampilkan <strong>{{ $agendas->count() }}</strong> agenda
+                Menampilkan <strong>{{ $agendas->count() }}</strong> berita
                 @if ($search) untuk "<strong style="color:var(--ink)">{{ $search }}</strong>"@endif
                 @if ($kategori) · Kategori: <strong style="color:var(--ink)">{{ $kategori }}</strong>@endif
             </p>

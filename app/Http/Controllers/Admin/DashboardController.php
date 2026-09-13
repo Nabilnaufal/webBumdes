@@ -8,7 +8,6 @@ use App\Models\PageView;
 use App\Models\Product;
 use App\Models\setting;
 use App\Models\Umkm;
-use App\Models\UnitDesa;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
@@ -21,8 +20,7 @@ class DashboardController extends Controller
 
         $totalUmkm    = Umkm::count();
         $totalProduk  = Product::count();
-        $totalUnit    = UnitDesa::count();
-        $totalAgenda  = Agenda::count();
+        $totalBerita  = Agenda::count();
 
         $latestUmkms   = Umkm::latest()->take(5)->get();
         $latestAgendas = Agenda::latest()->take(5)->get();
@@ -69,8 +67,7 @@ class DashboardController extends Controller
             'setting',
             'totalUmkm',
             'totalProduk',
-            'totalUnit',
-            'totalAgenda',
+            'totalBerita',
             'latestUmkms',
             'latestAgendas',
             'chartLabels',

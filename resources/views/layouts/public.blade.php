@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Unit Desa & UMKM') - {{ $setting->nama_desa ?? 'Desa Sukamaju' }}</title>
+    <title>@yield('title', 'Bumdes Desa Marindal') - {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">

@@ -2,7 +2,7 @@
     <div>
         <a class="brand" href="{{ route('admin.dashboard') }}">
             <span class="brand-mark">DS</span>
-            <span>{{ $setting->nama_desa ?? 'Desa Marindal 2' }}<small>Panel {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</small></span>
+            <span>{{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}<small>Panel {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</small></span>
         </a>
         <nav class="admin-nav">
             <a @class(['active' => $activePage === 'dashboard']) href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-line me-2"></i> Dashboard</a>
@@ -12,9 +12,10 @@
                 <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings') }}"><i class="fa-solid fa-gear me-2"></i> Settings</a>
                 <a @class(['active' => $activePage === 'profile']) href="{{ route('admin.profile') }}"><i class="fa-solid fa-user-gear me-2"></i> Profile</a>
             @else
-                <a @class(['active' => $activePage === 'units']) href="{{ route('admin.units.index') }}"><i class="fa-solid fa-sitemap me-2"></i> Unit Desa</a>
                 <a @class(['active' => $activePage === 'umkm']) href="{{ route('admin.umkm.index') }}"><i class="fa-solid fa-store me-2"></i> UMKM</a>
-                <a @class(['active' => $activePage === 'agenda']) href="{{ route('admin.agenda.index') }}"><i class="fa-solid fa-calendar-days me-2"></i> Agenda</a>
+                <a @class(['active' => $activePage === 'bumdes-products']) href="{{ route('admin.bumdes-products.index') }}"><i class="fa-solid fa-box-open me-2"></i> Produk Bumdes</a>
+                <a @class(['active' => $activePage === 'agenda']) href="{{ route('admin.agenda.index') }}"><i class="fa-solid fa-newspaper me-2"></i> Berita Bumdesa</a>
+                <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings') }}"><i class="fa-solid fa-gear me-2"></i> Settings</a>
                 <a @class(['active' => $activePage === 'profile']) href="{{ route('admin.profile') }}"><i class="fa-solid fa-user-gear me-2"></i> Profile</a>
             @endif
         </nav>

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'UMKM Lokal - ' . ($setting->nama_desa ?? 'Desa Marindal 2'))
+@section('title', 'UMKM Lokal - ' . ($setting->nama_desa ?? 'Bumdes Desa Marindal'))
 @section('active', 'umkm')
 
 @section('content')
@@ -11,7 +11,7 @@
 <section class="page-hero" data-aos="fade-up">
     <div class="container">
         <div class="kicker">Pasar warga</div>
-        <h1>UMKM {{ $setting->nama_desa ?? 'Desa Marindal 2' }}</h1>
+        <h1>UMKM {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}</h1>
         <p>Temukan usaha lokal, kenali pemiliknya, dan dukung karya dari desa.</p>
     </div>
 </section>

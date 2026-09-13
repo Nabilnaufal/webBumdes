@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Agenda — Admin')
+@section('title', 'Berita Bumdesa — Admin')
 @section('active', 'agenda')
 
 @section('topbar')
@@ -8,20 +8,19 @@
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-1 text-sm font-bold text-[var(--primary)]">
             <i class="fa-solid fa-arrow-left"></i> Dashboard
         </a>
-        <strong><i class="fa-solid fa-calendar-days me-1"></i> Agenda & Kegiatan</strong>
+        <strong><i class="fa-solid fa-newspaper me-1"></i> Berita Bumdesa</strong>
     </header>
 @endsection
 
 @section('content')
     <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
         <div>
-            <div class="kicker">Kegiatan Desa</div>
-            <h1 class="text-2xl font-extrabold" style="color:var(--ink)">Agenda & Jadwal Kegiatan</h1>
-            <p class="text-sm mt-1" style="color:var(--muted)">Kelola jadwal rapat, pelatihan, panen, dan acara BUMDes / unit
-                desa lainnya.</p>
+            <div class="kicker">Kabar Bumdesa</div>
+            <h1 class="text-2xl font-extrabold" style="color:var(--ink)">Berita Bumdesa</h1>
+            <p class="text-sm mt-1" style="color:var(--muted)">Kelola berita penjualan harian, perkembangan usaha, dan UMKM baru.</p>
         </div>
         <a class="btn flex items-center gap-2 shrink-0" href="{{ route('admin.agenda.create') }}">
-            <i class="fa-solid fa-plus"></i> Tambah Agenda
+            <i class="fa-solid fa-plus"></i> Tambah Berita
         </a>
     </div>
 

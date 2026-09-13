@@ -14,13 +14,13 @@
 
 @section('content')
 <div class="w-full card card-body p-[var(--panel-padding)] rounded-2xl bg-white border" style="border-color:var(--line)">
-    <div class="kicker">Kegiatan Desa</div>
+    <div class="kicker">Berita Bumdesa</div>
     <h1 class="text-2xl font-extrabold" style="color:var(--ink)">
         <i class="fa-solid fa-calendar-check me-2 text-[var(--primary)]"></i> 
-        {{ isset($agenda) ? 'Edit Agenda Kegiatan' : 'Tambah Agenda Baru' }}
+        {{ isset($agenda) ? 'Edit Berita Bumdesa' : 'Tambah Berita Bumdesa' }}
     </h1>
     <p class="mt-1 text-sm mb-6" style="color:var(--muted)">
-        {{ isset($agenda) ? 'Perbarui rincian jadwal, tempat, dan informasi kegiatan desa.' : 'Isi rincian jadwal, lokasi, dan detail acara kegiatan desa yang akan dilaksanakan.' }}
+                {{ isset($agenda) ? 'Perbarui informasi berita Bumdesa.' : 'Isi informasi berita Bumdesa, seperti penjualan harian atau UMKM baru yang bergabung.' }}
     </p>
 
     @if ($errors->any())
@@ -44,7 +44,7 @@
 
             <!-- Judul Agenda -->
             <div class="form-field min-[641px]:col-span-2">
-                <label class="label"><i class="fa-solid fa-heading me-1 text-[var(--muted)]"></i> Judul Agenda / Kegiatan <span class="text-red-500">*</span></label>
+                <label class="label"><i class="fa-solid fa-heading me-1 text-[var(--muted)]"></i> Judul Berita <span class="text-red-500">*</span></label>
                 <input class="input" name="judul" placeholder="Contoh: Rapat Koordinasi Pengurus BUMDes Kuartal III" value="{{ old('judul', $agenda->judul ?? '') }}" required>
             </div>
 
@@ -75,7 +75,7 @@
             <!-- Lokasi Kegiatan -->
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-location-dot me-1 text-[var(--muted)]"></i> Lokasi Kegiatan</label>
-                <input class="input" name="lokasi" placeholder="Contoh: Balai {{ $setting->nama_desa ?? 'Desa Marindal 2' }} / Gedung BUMDes Lt. 2" value="{{ old('lokasi', $agenda->lokasi ?? '') }}">
+                <input class="input" name="lokasi" placeholder="Contoh: Balai Bumdes Desa Marindal / Gedung Bumdes" value="{{ old('lokasi', $agenda->lokasi ?? '') }}">
             </div>
 
             <!-- Kategori -->
@@ -89,42 +89,13 @@
                 </select>
             </div>
 
-            <!-- Penyelenggara (Dynamic Select / Manual Input) -->
+            <!-- Sumber Berita -->
             <div class="form-field min-[641px]:col-span-2 bg-slate-50/70 p-4 rounded-2xl border" style="border-color:var(--line)">
-                <label class="label mb-2"><i class="fa-solid fa-building me-1 text-[var(--primary)]"></i> Penyelenggara / Unit Desa</label>
+                <label class="label mb-2"><i class="fa-solid fa-building me-1 text-[var(--primary)]"></i> Sumber Berita</label>
                 @php
-                    $unitNames = isset($units) ? $units->pluck('nama')->toArray() : [];
-                    $val = old('penyelenggara_select', $agenda->penyelenggara ?? '');
-                    $isCustom = false;
-                    if (old('penyelenggara_type') === 'Lainnya') {
-                        $isCustom = true;
-                    } elseif (!empty($val) && !in_array($val, $unitNames)) {
-                        $isCustom = true;
-                    }
+                    $val = old('penyelenggara', $agenda->penyelenggara ?? 'Bumdes Desa Marindal');
                 @endphp
-
-                <div class="grid grid-cols-1 min-[641px]:grid-cols-2 gap-3">
-                    <div>
-                        <select id="penyelenggara_type" name="penyelenggara_type" class="select" onchange="togglePenyelenggaraInput(this.value)">
-                            <option value="Select" {{ !$isCustom ? 'selected' : '' }}>Pilih dari Unit Desa</option>
-                            <option value="Lainnya" {{ $isCustom ? 'selected' : '' }}>Lainnya (Ketik Manual...)</option>
-                        </select>
-                    </div>
-
-                    <div id="penyelenggara_select_box" class="{{ $isCustom ? 'hidden' : '' }}">
-                        <select name="penyelenggara_select" class="select">
-                            <option value="">-- Pilih Unit Desa --</option>
-                            @foreach ($units as $u)
-                                <option value="{{ $u->nama }}" @selected(!$isCustom && $val === $u->nama)>{{ $u->nama }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div id="penyelenggara_custom_box" class="{{ !$isCustom ? 'hidden' : '' }}">
-                        <input name="penyelenggara_custom" class="input" placeholder="Masukkan nama penyelenggara lainnya..."
-                               value="{{ old('penyelenggara_custom', $isCustom ? ($agenda->penyelenggara ?? '') : '') }}">
-                    </div>
-                </div>
+                <input name="penyelenggara" class="input" value="{{ $val }}" placeholder="Contoh: Bumdes Desa Marindal">
             </div>
 
             <!-- Sasaran Peserta -->
@@ -151,7 +122,7 @@
 
             <!-- Deskripsi Kegiatan -->
             <div class="form-field min-[641px]:col-span-2">
-                <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Deskripsi Kegiatan</label>
+                <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Isi Berita</label>
                 <textarea class="textarea" name="deskripsi" rows="4" placeholder="Tuliskan latar belakang, tujuan, dan informasi lengkap tentang kegiatan ini...">{{ old('deskripsi', $agenda->deskripsi ?? '') }}</textarea>
             </div>
 

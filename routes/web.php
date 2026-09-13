@@ -3,25 +3,20 @@
 use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\BumdesProductController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UmkmController as AdminUmkmController;
-use App\Http\Controllers\Admin\UnitDesaController as AdminUnitDesaController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\AgendaController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\UmkmController;
-use App\Http\Controllers\Public\UnitDesaController;
+use App\Models\BumdesProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-
-Route::controller(UnitDesaController::class)->group(function () {
-    Route::get('/unit-desa', 'index')->name('units.index');
-    Route::get('/unit-desa/{unit}', 'show')->name('units.show');
-});
 
 Route::controller(UmkmController::class)->group(function () {
     Route::get('/umkm', 'index')->name('umkm.index');
@@ -30,6 +25,10 @@ Route::controller(UmkmController::class)->group(function () {
 });
 
 Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
+Route::get('/produk-bumdes/{product}', function (BumdesProduct $product) {
+    abort_unless($product->status === 'Tampil', 404);
+    return view('bumdes-product-detail', ['setting' => \App\Models\setting::first(), 'product' => $product]);
+})->name('bumdes-products.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
@@ -51,18 +50,11 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/profil', [AdminProfileController::class, 'show'])->name('profile');
     Route::put('/profil', [AdminProfileController::class, 'update'])->name('profile.update');
+    Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('settings');
+    Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
 
     // Admin-Only Routes (Role: Admin)
     Route::middleware(['role:admin'])->group(function () {
-        Route::controller(AdminUnitDesaController::class)->group(function () {
-            Route::get('/unit-desa', 'index')->name('units.index');
-            Route::get('/unit-desa/tambah', 'create')->name('units.create');
-            Route::post('/unit-desa', 'store')->name('units.store');
-            Route::get('/unit-desa/{unit}/edit', 'edit')->name('units.edit');
-            Route::put('/unit-desa/{unit}', 'update')->name('units.update');
-            Route::delete('/unit-desa/{unit}', 'destroy')->name('units.destroy');
-        });
-
         Route::controller(AdminUmkmController::class)->group(function () {
             Route::get('/umkm', 'index')->name('umkm.index');
             Route::get('/umkm/tambah', 'create')->name('umkm.create');
@@ -79,6 +71,15 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
             Route::get('/umkm/{umkm}/produk/{product}/edit', 'edit')->name('products.edit');
             Route::put('/umkm/{umkm}/produk/{product}', 'update')->name('products.update');
             Route::delete('/umkm/{umkm}/produk/{product}', 'destroy')->name('products.destroy');
+        });
+
+        Route::controller(BumdesProductController::class)->prefix('produk-bumdes')->as('bumdes-products.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/tambah', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{product}/edit', 'edit')->name('edit');
+            Route::put('/{product}', 'update')->name('update');
+            Route::delete('/{product}', 'destroy')->name('destroy');
         });
 
         Route::controller(AdminAgendaController::class)->group(function () {
@@ -102,8 +103,6 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
             Route::delete('/users/{user}', 'destroy')->name('users.destroy');
         });
 
-        Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('settings');
-        Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
     });
 });
 

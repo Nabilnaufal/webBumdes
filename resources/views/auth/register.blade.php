@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Daftar Akun Baru - Unit Desa & UMKM {{ $setting->nama_desa ?? 'Sukamaju' }}</title>
+    <title>Daftar Akun Baru - Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
@@ -204,7 +204,7 @@
             <div class="auth-brand">
                 <div class="auth-brand-mark">DS</div>
                 <h1>Daftar Akun Baru</h1>
-                <p>Unit Desa & UMKM {{ $setting->nama_desa ?? 'Sukamaju' }}</p>
+                <p>Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}</p>
             </div>
 
             @if ($errors->any())

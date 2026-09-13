@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Unit Desa & UMKM — ' . ($setting->nama_desa ?? 'Desa Marindal 2'))
+@section('title', 'Bumdes Desa Marindal — ' . ($setting->nama_desa ?? 'Bumdes Desa Marindal'))
 @section('active', 'home')
 
 @section('content')
@@ -16,7 +16,7 @@
 
         <div class="container hero-content relative z-10" data-aos="fade-up">
             <span class="eyebrow">Selamat datang di website resmi</span>
-            <h1>Unit Desa & UMKM {{ $setting->nama_desa ?? 'Desa Marindal 2' }}</h1>
+            <h1>Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}</h1>
             <div
                 class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
                 <button type="button" class="btn secondary play-cta cursor-pointer flex items-center gap-2"
@@ -34,7 +34,7 @@
             <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-white/10 text-white">
                 <span class="text-sm font-extrabold flex items-center gap-2">
                     <i class="fa-solid fa-circle-play text-emerald-400"></i> Video Profil
-                    {{ $setting->nama_desa ?? 'Desa Marindal 2' }}
+                    {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}
                 </span>
                 <button type="button" onclick="closeVideoModal()"
                     class="text-slate-400 hover:text-white text-2xl font-bold px-2 py-0.5 leading-none transition-colors">&times;</button>
@@ -80,11 +80,11 @@
             <div class="photo overflow-hidden rounded-3xl shadow-2xl" data-aos="zoom-in">
                 <img class="w-full h-[400px] object-cover"
                     src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=900&auto=format&fit=crop"
-                    alt="Unit desa dan UMKM {{ $setting->nama_desa ?? 'Desa Marindal 2' }}">
+                    alt="Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}">
             </div>
             <div>
                 <div class="kicker">Satu pintu potensi</div>
-                <h2>Ruang untuk unit desa dan usaha lokal.</h2>
+                    <h2>Ruang untuk produk Bumdes dan usaha lokal.</h2>
                 <p class="mt-[18px]">
                     {{ $setting->deskripsi ?? 'Portal ini memusatkan informasi kelembagaan desa, program unit, daftar UMKM, dan produk warga agar mudah diakses publik serta dikelola secara efisien.' }}
                 </p>
@@ -92,41 +92,41 @@
         </div>
     </section>
 
-    <!-- Unit Desa Section -->
+    <!-- Bumdes Products Section -->
     <section class="section soft py-24 max-[640px]:py-[52px]">
         <div class="container">
             <div data-aos="fade-up"
                 class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
                 <div>
-                    <div class="kicker">Kelembagaan</div>
-                    <h2>Unit desa yang menggerakkan warga.</h2>
+                    <div class="kicker">Produk Bumdes</div>
+                    <h2>Produk unggulan Bumdes Desa Marindal.</h2>
                 </div>
-                <a class="btn ghost" href="{{ route('units.index') }}">Semua Unit Desa →</a>
+                <a class="btn ghost" href="{{ route('umkm.index') }}">Lihat toko UMKM →</a>
             </div>
 
             <div class="grid grid-3 gap-[22px] min-w-0 max-[640px]:gap-4 grid-cols-1 min-[641px]:grid-cols-3">
-                @forelse ($units as $i => $unit)
+                @forelse ($bumdesProducts as $i => $product)
                     <a data-aos="fade-up" data-aos-delay="{{ $i * 100 }}"
                         class="card unit-card overflow-hidden transition-transform duration-300 hover:-translate-y-1"
-                        href="{{ route('units.show', $unit) }}">
+                        href="{{ route('bumdes-products.show', $product) }}">
                         <div class="media relative h-[190px] w-full overflow-hidden">
                             <img class="w-full h-full object-cover saturate-[.95] brightness-[.88] transition-transform duration-500 hover:scale-105"
-                                src="{{ $unit->foto ? asset('storage/' . $unit->foto) : 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop' }}"
-                                alt="{{ $unit->nama }}">
-                            @if ($unit->kategori)
+                                src="{{ $product->foto ? asset('storage/' . $product->foto) : 'https://placehold.co/800x560/d9ead5/1b4332?text=' . urlencode($product->nama) }}"
+                                alt="{{ $product->nama }}">
+                            @if ($product->kategori)
                                 <span
-                                    class="badge absolute left-4 top-4 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-3 py-1 text-xs font-bold rounded-full border border-white/20">{{ $unit->kategori }}</span>
+                                    class="badge absolute left-4 top-4 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-3 py-1 text-xs font-bold rounded-full border border-white/20">{{ $product->kategori }}</span>
                             @endif
                         </div>
                         <div class="card-body p-[var(--panel-padding)] flex flex-col justify-between">
-                            <h3>{{ $unit->nama }}</h3>
+                            <h3>{{ $product->nama }}</h3>
                             <p class="mt-[10px] text-sm text-[var(--muted)]">
-                                {{ $unit->deskripsi ? \Str::limit($unit->deskripsi, 90) : 'Lembaga unit desa aktif.' }}</p>
+                                Rp {{ number_format($product->harga, 0, ',', '.') }}{{ $product->satuan ? ' / ' . $product->satuan : '' }}</p>
                         </div>
                     </a>
                 @empty
                     <div class="min-[641px]:col-span-3 card p-8 text-center text-[var(--muted)]">
-                        Belum ada unit desa aktif.
+                        Belum ada produk Bumdes yang ditampilkan.
                     </div>
                 @endforelse
             </div>
@@ -140,7 +140,7 @@
                 class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
                 <div>
                     <div class="kicker">Dari warga untuk semua</div>
-                    <h2>UMKM pilihan {{ $setting->nama_desa ?? 'Desa Marindal 2' }}.</h2>
+                    <h2>UMKM pilihan {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}.</h2>
                 </div>
                 <a class="btn ghost" href="{{ route('umkm.index') }}">Jelajahi UMKM →</a>
             </div>

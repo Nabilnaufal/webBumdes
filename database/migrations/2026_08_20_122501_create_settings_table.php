@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_desa')->default('Desa Marindal 2');
+            $table->string('nama_desa')->default('Bumdes Desa Marindal');
             $table->string('email')->nullable();
             $table->string('alamat')->nullable();
-            $table->string('deskripsi')->nullable()->default('Desa Marindal 2 — ruang kolaborasi warga, potensi lokal, dan cerita baik.');
+            $table->string('deskripsi')->nullable()->default('Portal resmi Bumdes Desa Marindal dan UMKM lokal.');
             $table->timestamps();
         });
     }

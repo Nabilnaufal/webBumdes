@@ -11,10 +11,10 @@
             </td>
             <td style="vertical-align: middle; padding-left: 12px; text-align: left;">
                 <span style="font-family: 'Outfit', 'DM Sans', sans-serif; font-size: 18px; font-weight: 800; color: #1f2d1f; letter-spacing: -0.3px; display: block; line-height: 1.2;">
-                    {{ $slot->isEmpty() || trim($slot) === 'Laravel' ? config('app.name', 'Desa Marindal 2') : $slot }}
+                    {{ $slot->isEmpty() || trim($slot) === 'Laravel' ? config('app.name', 'Bumdes Desa Marindal') : $slot }}
                 </span>
                 <span style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; color: #66735f; text-transform: uppercase; letter-spacing: 0.8px; display: block; margin-top: 2px;">
-                    Portal Resmi BUMDes &amp; Unit Desa
+                    Portal Resmi Bumdes Desa Marindal
                 </span>
             </td>
         </tr>

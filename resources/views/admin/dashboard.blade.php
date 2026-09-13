@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Admin — ' . ($setting->nama_desa ?? 'Desa Marindal 2'))
+@section('title', 'Dashboard Admin — ' . ($setting->nama_desa ?? 'Bumdes Desa Marindal'))
 @section('active', 'dashboard')
 
 @section('topbar')
 <header class="admin-topbar">
     <div class="actions flex items-center justify-between w-full">
-        <span class="font-bold text-gray-700">Panel Administrasi {{ $setting->nama_desa ?? 'Desa Marindal 2' }}</span>
+        <span class="font-bold text-gray-700">Panel Administrasi {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}</span>
         <div class="flex items-center gap-3">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-user-shield text-emerald-700"></i>
@@ -24,12 +24,12 @@
         <div>
             <div class="kicker">Ringkasan</div>
             <h1 class="text-2xl font-extrabold" style="color:var(--ink)">Selamat datang, {{ auth()->user()?->name ?? 'Admin Desa' }}</h1>
-            <p class="mt-1.5 text-sm" style="color:var(--muted)">Berikut statistik pengunjung dan perkembangan konten {{ $setting->nama_desa ?? 'Desa Marindal 2' }}.</p>
+            <p class="mt-1.5 text-sm" style="color:var(--muted)">Berikut statistik pengunjung dan perkembangan konten {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}.</p>
         </div>
         @if (!auth()->user()?->isSuperAdmin())
         <div class="flex items-center gap-3 max-[640px]:mt-4">
             <a class="btn flex items-center gap-2" href="{{ route('admin.umkm.create') }}"><i class="fa-solid fa-plus"></i> Tambah UMKM</a>
-            <a class="btn ghost flex items-center gap-2" href="{{ route('admin.units.create') }}"><i class="fa-solid fa-plus"></i> Tambah Unit</a>
+            <a class="btn ghost flex items-center gap-2" href="{{ route('admin.bumdes-products.create') }}"><i class="fa-solid fa-plus"></i> Tambah Produk</a>
         </div>
         @endif
     </div>
@@ -47,14 +47,14 @@
             <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Katalog Aktif</span>
         </div>
         <div class="card widget p-6 rounded-2xl bg-white border border-[var(--line)] shadow-sm">
-            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Total Unit Desa</span>
-            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalUnit, 0, ',', '.') }}</strong>
-            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Lembaga Desa</span>
+            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Total Berita</span>
+            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalBerita, 0, ',', '.') }}</strong>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Berita Bumdesa</span>
         </div>
         <div class="card widget p-6 rounded-2xl bg-white border border-[var(--line)] shadow-sm">
-            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Agenda Kegiatan</span>
-            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalAgenda, 0, ',', '.') }}</strong>
-            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Acara Publik</span>
+            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Berita Bumdesa</span>
+            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalBerita, 0, ',', '.') }}</strong>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Publik</span>
         </div>
     </div>
 

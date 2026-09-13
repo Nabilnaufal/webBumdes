@@ -6,7 +6,7 @@ use App\Models\Agenda;
 use App\Models\Product;
 use App\Models\setting;
 use App\Models\Umkm;
-use App\Models\UnitDesa;
+use App\Models\BumdesProduct;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -23,10 +23,10 @@ class DatabaseSeeder extends Seeder
         setting::updateOrCreate(
             ['id' => 1],
             [
-                'nama_desa' => 'Desa Marindal 2',
+                'nama_desa' => 'Bumdes Desa Marindal',
                 'email' => 'halo@desamarindal2.id',
                 'alamat' => 'Jl. Raya Marindal 2 No. 1, Medan',
-                'deskripsi' => 'Portal resmi Unit Desa & UMKM Desa Marindal 2 — ruang kolaborasi warga, potensi lokal, dan ekonomi desa.',
+                'deskripsi' => 'Portal resmi Bumdes Desa Marindal dan UMKM lokal.',
             ]
         );
 
@@ -57,14 +57,10 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        UnitDesa::upsert([
-            ['nama' => 'BUMDes Desa Marindal 2', 'penanggung_jawab' => 'Rizal Hidayat', 'kategori' => 'Ekonomi', 'deskripsi' => 'Mengelola unit usaha pertokoan desa, lapangan kerja, dan kemitraan ekonomi warga.', 'urutan' => 1, 'status' => 'Aktif'],
-            ['nama' => 'PKK Desa Marindal 2', 'penanggung_jawab' => 'Sari Wulandari', 'kategori' => 'Sosial & Keluarga', 'deskripsi' => 'Program pemberdayaan keluarga, kesehatan balita, dan pelatihan kriya ibu-ibu.', 'urutan' => 2, 'status' => 'Aktif'],
-            ['nama' => 'Karang Taruna', 'penanggung_jawab' => 'Fajar Nugraha', 'kategori' => 'Kepemudaan', 'deskripsi' => 'Wadah pemuda berkreasi, turnamen olahraga, dan aksi tanggap bencana desa.', 'urutan' => 3, 'status' => 'Aktif'],
-            ['nama' => 'Posyandu Desa', 'penanggung_jawab' => 'Dr. Anita', 'kategori' => 'Kesehatan', 'deskripsi' => 'Layanan pemeriksaan gizi rutin, imunisasi balita, dan penyuluhan lansia.', 'urutan' => 4, 'status' => 'Aktif'],
-            ['nama' => 'Gapoktan Desa Marindal 2', 'penanggung_jawab' => 'Pak Sutrisno', 'kategori' => 'Pertanian', 'deskripsi' => 'Gabungan kelompok tani untuk penyaluran pupuk, irigasi, dan modernisasi tani.', 'urutan' => 5, 'status' => 'Aktif'],
-            ['nama' => 'Koperasi Warga', 'penanggung_jawab' => 'Hj. Zubaidah', 'kategori' => 'Keuangan Warga', 'deskripsi' => 'Layanan simpan pinjam modal usaha dan distribusi sembako murah warga desa.', 'urutan' => 6, 'status' => 'Aktif'],
-        ], ['nama'], ['penanggung_jawab', 'kategori', 'deskripsi', 'urutan', 'status', 'updated_at']);
+        BumdesProduct::firstOrCreate(
+            ['nama' => 'Paket Sembako Bumdes'],
+            ['kategori' => 'Kebutuhan Pokok', 'harga' => 150000, 'satuan' => 'paket', 'status' => 'Tampil', 'urutan' => 1, 'deskripsi' => 'Paket kebutuhan pokok pilihan dari Bumdes.', 'tampil_beranda' => true]
+        );
 
         $kopi = Umkm::firstOrCreate(
             ['nama' => 'Kopi Lereng Marindal'],
@@ -138,7 +134,7 @@ class DatabaseSeeder extends Seeder
                 'tanggal_selesai' => '2026-08-24',
                 'jam_mulai' => '09.00 WIB',
                 'jam_selesai' => '12.00 WIB',
-                'lokasi' => 'Balai Desa Marindal 2',
+                'lokasi' => 'Balai Bumdes Desa Marindal',
                 'kategori' => 'Rapat',
                 'penyelenggara' => 'BUMDes Marindal 2',
                 'peserta' => 'Pengurus BUMDes',

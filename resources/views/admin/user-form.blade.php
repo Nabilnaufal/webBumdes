@@ -54,7 +54,7 @@
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-user-shield me-1 text-[var(--muted)]"></i> Hak Akses (Role) <span class="text-red-500">*</span></label>
                 <select class="select" name="role" required>
-                    <option value="admin" @selected(old('role', $user->role ?? 'admin') === 'admin')>Admin (Dashboard, Unit Desa, UMKM, Agenda, Profile)</option>
+                    <option value="admin" @selected(old('role', $user->role ?? 'admin') === 'admin')>Admin (Dashboard, Produk Bumdes, UMKM, Berita, Profile)</option>
                     <option value="superadmin" @selected(old('role', $user->role ?? '') === 'superadmin')>Super Admin (Users, Settings, Profile)</option>
                 </select>
             </div>

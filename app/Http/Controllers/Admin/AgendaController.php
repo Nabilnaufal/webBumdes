@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
 use App\Models\setting;
-use App\Models\UnitDesa;
 use App\Services\ImageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -39,22 +38,12 @@ class AgendaController extends Controller
     public function create(): View
     {
         $setting = setting::first();
-        $units   = UnitDesa::orderBy('urutan')->orderBy('nama')->get();
-
-        return view('admin.agenda-form', compact('setting', 'units'));
+        return view('admin.agenda-form', compact('setting'));
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatedData($request);
-
-        if ($request->input('penyelenggara_type') === 'Lainnya') {
-            $data['penyelenggara'] = $request->input('penyelenggara_custom');
-        } else {
-            $data['penyelenggara'] = $request->input('penyelenggara_select');
-        }
-
-        unset($data['penyelenggara_type'], $data['penyelenggara_select'], $data['penyelenggara_custom']);
 
         if ($request->hasFile('foto')) {
             $data['foto'] = ImageService::uploadAndConvertToWebp($request->file('foto'), 'agenda');
@@ -68,22 +57,12 @@ class AgendaController extends Controller
     public function edit(Agenda $agenda): View
     {
         $setting = setting::first();
-        $units   = UnitDesa::orderBy('urutan')->orderBy('nama')->get();
-
-        return view('admin.agenda-form', compact('setting', 'agenda', 'units'));
+        return view('admin.agenda-form', compact('setting', 'agenda'));
     }
 
     public function update(Request $request, Agenda $agenda): RedirectResponse
     {
         $data = $this->validatedData($request);
-
-        if ($request->input('penyelenggara_type') === 'Lainnya') {
-            $data['penyelenggara'] = $request->input('penyelenggara_custom');
-        } else {
-            $data['penyelenggara'] = $request->input('penyelenggara_select');
-        }
-
-        unset($data['penyelenggara_type'], $data['penyelenggara_select'], $data['penyelenggara_custom']);
 
         if ($request->hasFile('foto')) {
             if ($agenda->foto) {
@@ -119,9 +98,7 @@ class AgendaController extends Controller
             'jam_selesai'          => ['nullable', 'string', 'max:255'],
             'lokasi'               => ['nullable', 'string', 'max:255'],
             'kategori'             => ['nullable', 'string', 'max:255'],
-            'penyelenggara_type'   => ['nullable', 'string', 'max:255'],
-            'penyelenggara_select' => ['nullable', 'string', 'max:255'],
-            'penyelenggara_custom' => ['nullable', 'string', 'max:255'],
+            'penyelenggara'        => ['nullable', 'string', 'max:255'],
             'peserta'              => ['nullable', 'string', 'max:255'],
             'foto'                 => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'deskripsi'            => ['nullable', 'string'],
