@@ -25,6 +25,15 @@ Route::controller(UmkmController::class)->group(function () {
 });
 
 Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
+Route::get('/produk-bumdes', function () {
+    $products = BumdesProduct::where('status', 'Tampil')->orderBy('urutan')->get();
+
+    return view('bumdes-products', [
+        'setting' => \App\Models\setting::first(),
+        'products' => $products,
+    ]);
+})->name('bumdes-products.index');
+
 Route::get('/produk-bumdes/{product}', function (BumdesProduct $product) {
     abort_unless($product->status === 'Tampil', 404);
     return view('bumdes-product-detail', ['setting' => \App\Models\setting::first(), 'product' => $product]);
@@ -50,8 +59,6 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/profil', [AdminProfileController::class, 'show'])->name('profile');
     Route::put('/profil', [AdminProfileController::class, 'update'])->name('profile.update');
-    Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('settings');
-    Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
 
     // Admin-Only Routes (Role: Admin)
     Route::middleware(['role:admin'])->group(function () {
@@ -102,6 +109,9 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
             Route::put('/users/{user}', 'update')->name('users.update');
             Route::delete('/users/{user}', 'destroy')->name('users.destroy');
         });
+
+        Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('settings');
+        Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
 
     });
 });

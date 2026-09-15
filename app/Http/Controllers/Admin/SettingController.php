@@ -11,10 +11,10 @@ class SettingController extends Controller
     public function index()
     {
         $setting = setting::firstOrCreate(['id' => 1], [
-            'nama_desa' => 'Bumdes Desa Marindal',
+            'nama_desa' => 'Bumdes Marindal 2',
             'email' => 'halo@desamarindal2.id',
             'alamat' => 'Jl. Raya Marindal 2 No. 1, Medan',
-            'deskripsi' => 'Portal resmi Bumdes Desa Marindal dan UMKM lokal.',
+            'deskripsi' => 'Portal resmi Bumdes Marindal 2 dan UMKM lokal.',
         ]);
 
         return view('admin.settings', compact('setting'));

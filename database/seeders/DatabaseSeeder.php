@@ -23,10 +23,10 @@ class DatabaseSeeder extends Seeder
         setting::updateOrCreate(
             ['id' => 1],
             [
-                'nama_desa' => 'Bumdes Desa Marindal',
+                'nama_desa' => 'Bumdes Marindal 2',
                 'email' => 'halo@desamarindal2.id',
                 'alamat' => 'Jl. Raya Marindal 2 No. 1, Medan',
-                'deskripsi' => 'Portal resmi Bumdes Desa Marindal dan UMKM lokal.',
+                'deskripsi' => 'Portal resmi Bumdes Marindal 2 dan UMKM lokal.',
             ]
         );
 
@@ -134,7 +134,7 @@ class DatabaseSeeder extends Seeder
                 'tanggal_selesai' => '2026-08-24',
                 'jam_mulai' => '09.00 WIB',
                 'jam_selesai' => '12.00 WIB',
-                'lokasi' => 'Balai Bumdes Desa Marindal',
+                'lokasi' => 'Balai Bumdes Marindal 2',
                 'kategori' => 'Rapat',
                 'penyelenggara' => 'BUMDes Marindal 2',
                 'peserta' => 'Pengurus BUMDes',

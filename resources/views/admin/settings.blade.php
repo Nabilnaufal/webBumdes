@@ -36,7 +36,7 @@
         <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-4">
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-building-columns me-1 text-[var(--muted)]"></i> Nama Desa / Institusi <span class="text-red-500">*</span></label>
-                <input name="nama_desa" class="input" value="{{ old('nama_desa', $setting->nama_desa ?? 'Bumdes Desa Marindal') }}" required>
+                <input name="nama_desa" class="input" value="{{ old('nama_desa', $setting->nama_desa ?? 'Bumdes Marindal 2') }}" required>
             </div>
 
             <div class="form-field">
@@ -51,7 +51,7 @@
 
             <div class="form-field full col-span-full">
                 <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Deskripsi Singkat Portal Desa</label>
-                <textarea class="textarea" name="deskripsi" rows="4">{{ old('deskripsi', $setting->deskripsi ?? 'Portal resmi Bumdes Desa Marindal dan UMKM lokal.') }}</textarea>
+                <textarea class="textarea" name="deskripsi" rows="4">{{ old('deskripsi', $setting->deskripsi ?? 'Portal resmi Bumdes Marindal 2 dan UMKM lokal.') }}</textarea>
             </div>
             <div class="form-field"><label class="label">Logo Bumdes</label><input name="logo" type="file" accept="image/*" class="input">@if($setting->logo)<img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo" class="mt-3 h-16 w-16 object-contain">@endif</div>
             <div class="form-field"><label class="label">TikTok URL</label><input name="tiktok_url" type="url" class="input" value="{{ old('tiktok_url', $setting->tiktok_url ?? '') }}" placeholder="https://www.tiktok.com/@akun"></div>

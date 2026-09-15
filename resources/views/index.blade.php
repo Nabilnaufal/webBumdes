@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Bumdes Desa Marindal — ' . ($setting->nama_desa ?? 'Bumdes Desa Marindal'))
+@section('title', 'Bumdes Marindal 2 — ' . ($setting->nama_desa ?? 'Bumdes Marindal 2'))
 @section('active', 'home')
 
 @section('content')
@@ -16,7 +16,7 @@
 
         <div class="container hero-content relative z-10" data-aos="fade-up">
             <span class="eyebrow">Selamat datang di website resmi</span>
-            <h1>Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}</h1>
+            <h1>Bumdes Marindal 2</h1>
             <div
                 class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
                 <button type="button" class="btn secondary play-cta cursor-pointer flex items-center gap-2"
@@ -34,7 +34,7 @@
             <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-white/10 text-white">
                 <span class="text-sm font-extrabold flex items-center gap-2">
                     <i class="fa-solid fa-circle-play text-emerald-400"></i> Video Profil
-                    {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}
+                    {{ $setting->nama_desa ?? 'Bumdes Marindal 2' }}
                 </span>
                 <button type="button" onclick="closeVideoModal()"
                     class="text-slate-400 hover:text-white text-2xl font-bold px-2 py-0.5 leading-none transition-colors">&times;</button>
@@ -80,7 +80,7 @@
             <div class="photo overflow-hidden rounded-3xl shadow-2xl" data-aos="zoom-in">
                 <img class="w-full h-[400px] object-cover"
                     src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=900&auto=format&fit=crop"
-                    alt="Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}">
+                    alt="Bumdes Marindal 2">
             </div>
             <div>
                 <div class="kicker">Satu pintu potensi</div>
@@ -99,9 +99,9 @@
                 class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
                 <div>
                     <div class="kicker">Produk Bumdes</div>
-                    <h2>Produk unggulan Bumdes Desa Marindal.</h2>
+                    <h2>Produk unggulan Bumdes Marindal 2.</h2>
                 </div>
-                <a class="btn ghost" href="{{ route('umkm.index') }}">Lihat toko UMKM →</a>
+                <a class="btn ghost" href="{{ route('bumdes-products.index') }}">Lihat semua produk Bumdes →</a>
             </div>
 
             <div class="grid grid-3 gap-[22px] min-w-0 max-[640px]:gap-4 grid-cols-1 min-[641px]:grid-cols-3">
@@ -140,7 +140,7 @@
                 class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
                 <div>
                     <div class="kicker">Dari warga untuk semua</div>
-                    <h2>UMKM pilihan {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}.</h2>
+                    <h2>UMKM pilihan {{ $setting->nama_desa ?? 'Bumdes Marindal 2' }}.</h2>
                 </div>
                 <a class="btn ghost" href="{{ route('umkm.index') }}">Jelajahi UMKM →</a>
             </div>
