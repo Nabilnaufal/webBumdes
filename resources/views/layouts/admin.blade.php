@@ -7,6 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+    <link rel="icon" src="{{ asset('storage/' . $setting->logo) }}" alt="Logo Bumdes" class="brand-mark">
     @stack('styles')
 </head>
 <body class="admin-body antialiased selection:bg-sky-300/30 selection:text-white">

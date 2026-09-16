@@ -1,15 +1,17 @@
 <aside class="admin-sidebar">
     <div>
         <a class="brand" href="{{ route('admin.dashboard') }}">
-            <span class="brand-mark">DS</span>
+            {{--<span class="brand-mark">DS</span>--}}
+            <img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo Bumdes" class="brand-mark">
             <span>{{ $setting->nama_desa ?? 'Bumdes Marindal 2' }}<small>Panel {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</small></span>
         </a>
         <nav class="admin-nav">
             <a @class(['active' => $activePage === 'dashboard']) href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-line me-2"></i> Dashboard</a>
-            
+
             @if (auth()->user()->isSuperAdmin())
                 <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users.index') }}"><i class="fa-solid fa-users me-2"></i> Users</a>
                 <a @class(['active' => $activePage === 'profile']) href="{{ route('admin.profile') }}"><i class="fa-solid fa-user-gear me-2"></i> Profile</a>
+                <a @class(['active' => $activePage === 'setting']) href="{{ route('admin.settings') }}"><i class="fa-solid fa-gear me-2"></i> Settings</a>
             @else
                 <a @class(['active' => $activePage === 'umkm']) href="{{ route('admin.umkm.index') }}"><i class="fa-solid fa-store me-2"></i> UMKM</a>
                 <a @class(['active' => $activePage === 'bumdes-products']) href="{{ route('admin.bumdes-products.index') }}"><i class="fa-solid fa-box-open me-2"></i> Produk Bumdes</a>
