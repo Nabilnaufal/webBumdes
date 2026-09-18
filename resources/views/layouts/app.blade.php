@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <link rel="icon" src="{{ asset('storage/' . $setting->logo) }}" alt="Logo Bumdes" class="brand-mark">
+        @include('partials.favicon')
         <title>{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Fonts -->
