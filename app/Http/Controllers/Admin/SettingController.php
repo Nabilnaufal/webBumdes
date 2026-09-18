@@ -25,6 +25,7 @@ class SettingController extends Controller
         $request->validate([
             'nama_desa' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
+            'telepon' => ['nullable', 'string', 'max:30'],
             'alamat' => ['nullable', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -41,6 +42,7 @@ class SettingController extends Controller
         $data = [
             'nama_desa' => $request->nama_desa,
             'email' => $request->email,
+            'telepon' => $request->telepon,
             'alamat' => $request->alamat,
             'deskripsi' => $request->deskripsi,
             'tiktok_url' => $request->tiktok_url,

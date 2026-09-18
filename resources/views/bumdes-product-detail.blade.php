@@ -19,8 +19,19 @@
                 <p class="mt-2 text-[var(--muted)] leading-relaxed">{{ $product->deskripsi ?: 'Tidak ada deskripsi produk.' }}</p>
             </div>
             <div class="mt-6 rounded-xl bg-[rgba(35,107,56,0.08)] p-4">
-                <h2 class="font-extrabold text-[var(--ink)]">Produk Bumdes Marindal 2</h2>
-                <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Hubungi Bumdes untuk informasi ketersediaan dan pemesanan.</p>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">Dikelola oleh</h3>
+                <p class="mt-1 font-bold text-lg text-[var(--ink)]">{{ $setting->nama_desa ?? 'Bumdes Marindal 2' }}</p>
+                <p class="text-xs text-[var(--muted)] mt-1"><i class="fa-solid fa-building-columns me-1"></i> Unit Usaha Desa</p>
+                @php
+                    $rawPhone = $setting->telepon ?? '08123456789';
+                    $phone = preg_replace('/[^0-9]/', '', $rawPhone);
+                    if (str_starts_with($phone, '0')) {
+                        $phone = '62' . substr($phone, 1);
+                    }
+                @endphp
+                <a class="btn mt-4 w-full flex items-center justify-center gap-2" href="https://wa.me/{{ $phone }}?text={{ urlencode('Halo, saya tertarik dengan produk ' . $product->nama . ' dari ' . ($setting->nama_desa ?? 'Bumdes Marindal 2')) }}" target="_blank" rel="noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i> Pesan via WhatsApp
+                </a>
             </div>
         </aside>
     </div>

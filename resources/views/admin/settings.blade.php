@@ -34,7 +34,7 @@
         @method('PUT')
 
         <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-4">
-            <div class="form-field">
+            <div class="form-field full col-span-full">
                 <label class="label"><i class="fa-solid fa-building-columns me-1 text-[var(--muted)]"></i> Nama Desa / Institusi <span class="text-red-500">*</span></label>
                 <input name="nama_desa" class="input" value="{{ old('nama_desa', $setting->nama_desa ?? 'Bumdes Marindal 2') }}" required>
             </div>
@@ -42,6 +42,11 @@
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-envelope me-1 text-[var(--muted)]"></i> Email Admin / Kontak Resmi</label>
                 <input name="email" type="email" class="input" value="{{ old('email', $setting->email ?? 'halo@desamarindal2.id') }}">
+            </div>
+
+            <div class="form-field">
+                <label class="label"><i class="fa-brands fa-whatsapp me-1 text-emerald-600"></i> No. Telepon / WhatsApp BUMDes</label>
+                <input name="telepon" class="input" value="{{ old('telepon', $setting->telepon ?? '08123456789') }}" placeholder="Contoh: 08123456789">
             </div>
 
             <div class="form-field full col-span-full">
