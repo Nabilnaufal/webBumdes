@@ -133,12 +133,12 @@
             </div>
         </div>
 
-        <!-- Recent Agendas -->
+        <!-- Recent Berita -->
         <div class="card card-body p-6 rounded-2xl bg-white border border-[var(--line)] shadow-sm">
             <div class="flex items-center justify-between gap-4 mb-5 pb-3 border-b border-slate-100">
                 <div>
-                    <h3 class="font-extrabold text-base text-[var(--ink)]"><i class="fa-solid fa-calendar-days me-1.5 text-[var(--primary)]"></i> Agenda Terbaru</h3>
-                    <p class="text-xs text-[var(--muted)] mt-0.5">Jadwal kegiatan terbaru</p>
+                    <h3 class="font-extrabold text-base text-[var(--ink)]"><i class="fa-solid fa-newspaper me-1.5 text-[var(--primary)]"></i> Berita Terbaru</h3>
+                    <p class="text-xs text-[var(--muted)] mt-0.5">Informasi terbaru dari Bumdes</p>
                 </div>
                 @if (!auth()->user()?->isSuperAdmin())
                 <a class="btn ghost !py-1 !px-2.5 !text-xs" href="{{ route('admin.agenda.index') }}">Lihat semua</a>
@@ -148,25 +148,19 @@
                 <table class="table w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b" style="border-color:var(--line)">
-                            <th class="py-2.5 px-3 text-xs uppercase" style="color:var(--muted)">Judul Agenda</th>
-                            <th class="py-2.5 px-3 text-xs uppercase" style="color:var(--muted)">Kategori</th>
-                            <th class="py-2.5 px-3 text-xs uppercase text-right" style="color:var(--muted)">Status</th>
+                            <th class="py-2.5 px-3 text-xs uppercase" style="color:var(--muted)">Judul Berita</th>
+                            <th class="py-2.5 px-3 text-xs uppercase text-right" style="color:var(--muted)">Diterbitkan</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y" style="divide-color:var(--line)">
                         @forelse ($latestAgendas as $a)
                             <tr class="hover:bg-slate-50/50 transition-colors">
                                 <td class="py-3 px-3 font-bold text-sm text-[var(--ink)]">{{ $a->judul }}</td>
-                                <td class="py-3 px-3 text-xs text-[var(--muted)]">{{ $a->kategori ?: '-' }}</td>
-                                <td class="py-3 px-3 text-right">
-                                    <span class="inline-flex items-center text-[11px] font-bold px-2 py-0.5 rounded-full {{ $a->status === 'Akan Datang' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800' }}">
-                                        {{ $a->status }}
-                                    </span>
-                                </td>
+                                <td class="py-3 px-3 text-right text-xs text-[var(--muted)]">{{ $a->created_at?->translatedFormat('d M Y') }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-center py-6 text-xs text-[var(--muted)]">Belum ada agenda ditambahkan.</td>
+                                <td colspan="2" class="text-center py-6 text-xs text-[var(--muted)]">Belum ada berita ditambahkan.</td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -17,29 +17,24 @@ class AgendaController extends Controller
     {
         $setting = setting::first();
         $search  = $request->get('search', '');
-        $status  = $request->get('status', '');
 
         $agendas = Agenda::query()
             ->when($search, function ($q) use ($search) {
                 $q->where(function ($q2) use ($search) {
                     $q2->where('judul', 'like', "%{$search}%")
-                        ->orWhere('kategori', 'like', "%{$search}%")
-                        ->orWhere('lokasi', 'like', "%{$search}%")
-                        ->orWhere('penyelenggara', 'like', "%{$search}%");
+                        ->orWhere('deskripsi', 'like', "%{$search}%");
                 });
             })
-            ->when($status, fn ($q) => $q->where('status', $status))
             ->latest()
             ->paginate(9)
             ->withQueryString();
 
-        return view('admin.agenda', compact('setting', 'agendas', 'search', 'status'));
+        return view('admin.agenda', compact('setting', 'agendas', 'search'));
     }
 
     public function create(): View
     {
-        $setting = setting::first();
-        return view('admin.agenda-form', compact('setting'));
+        return view('admin.agenda-form', ['setting' => setting::first()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -52,13 +47,12 @@ class AgendaController extends Controller
 
         Agenda::create($data);
 
-        return redirect()->route('admin.agenda.index')->with('success', 'Agenda berhasil ditambahkan.');
+        return redirect()->route('admin.agenda.index')->with('success', 'Berita Bumdes berhasil ditambahkan.');
     }
 
     public function edit(Agenda $agenda): View
     {
-        $setting = setting::first();
-        return view('admin.agenda-form', compact('setting', 'agenda'));
+        return view('admin.agenda-form', ['setting' => setting::first(), 'agenda' => $agenda]);
     }
 
     public function update(Request $request, Agenda $agenda): RedirectResponse
@@ -75,7 +69,7 @@ class AgendaController extends Controller
 
         $agenda->update($data);
 
-        return redirect()->route('admin.agenda.index')->with('success', 'Agenda berhasil diperbarui.');
+        return redirect()->route('admin.agenda.index')->with('success', 'Berita Bumdes berhasil diperbarui.');
     }
 
     public function destroy(Agenda $agenda): RedirectResponse
@@ -86,25 +80,15 @@ class AgendaController extends Controller
 
         $agenda->delete();
 
-        return redirect()->route('admin.agenda.index')->with('success', 'Agenda berhasil dihapus.');
+        return redirect()->route('admin.agenda.index')->with('success', 'Berita Bumdes berhasil dihapus.');
     }
 
     private function validatedData(Request $request): array
     {
         return $request->validate([
-            'judul'                => ['required', 'string', 'max:255'],
-            'tanggal_mulai'        => ['nullable', 'date'],
-            'tanggal_selesai'      => ['nullable', 'date'],
-            'jam_mulai'            => ['nullable', 'string', 'max:255'],
-            'jam_selesai'          => ['nullable', 'string', 'max:255'],
-            'lokasi'               => ['nullable', 'string', 'max:255'],
-            'kategori'             => ['nullable', 'string', 'max:255'],
-            'penyelenggara'        => ['nullable', 'string', 'max:255'],
-            'peserta'              => ['nullable', 'string', 'max:255'],
-            'foto'                 => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'deskripsi'            => ['nullable', 'string'],
-            'status'               => ['required', 'in:Akan Datang,Berlangsung,Selesai,Dibatalkan'],
-            'tampil_publik'        => ['required', 'boolean'],
+            'judul'     => ['required', 'string', 'max:255'],
+            'foto'      => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'deskripsi' => ['required', 'string'],
         ]);
     }
 }

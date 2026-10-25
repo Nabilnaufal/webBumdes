@@ -823,6 +823,120 @@ p {
   filter: saturate(1) brightness(0.9);
 }
 
+/* Compact, marketplace-style product cards. */
+.product-card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.product-card .product-media {
+  flex: none;
+  aspect-ratio: 1 / 1;
+}
+
+.product-card .product-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.product-card .product-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.product-card .product-price {
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .product-card .product-body {
+    padding: 0.75rem;
+  }
+
+  .product-card .product-title {
+    font-size: 0.84rem;
+  }
+
+  .product-card .product-price {
+    font-size: 0.8rem;
+  }
+
+  .product-card .product-description {
+    display: none;
+  }
+
+  .product-card .product-footer {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+  }
+
+  .product-card .product-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Modern village-news cards with a soft editorial body and date panel. */
+.news-card {
+  display: flex;
+  min-width: 0;
+  min-height: 530px;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(24, 56, 34, 0.08);
+}
+
+.news-card .news-media {
+  flex: none;
+}
+
+.news-card .news-body {
+  min-height: 280px;
+}
+
+.news-card .news-media img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: saturate(0.92) brightness(0.88);
+}
+
+.news-card .news-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.025em;
+}
+
+.news-card .news-excerpt {
+  line-height: 1.65;
+}
+
+.news-card .news-date {
+  box-shadow: -8px -8px 22px rgba(40, 113, 83, 0.08);
+}
+
+@media (max-width: 640px) {
+  .news-card {
+    min-height: 480px;
+    border-radius: 18px;
+  }
+
+  .news-card .news-title {
+    font-size: 1.15rem;
+  }
+
+  .news-card .news-body {
+    min-height: 260px;
+  }
+}
+
 @media (min-width: 961px) {
   body main .detail-layout:has(.news-card) {
     grid-template-columns: 1fr;

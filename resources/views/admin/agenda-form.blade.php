@@ -1,26 +1,26 @@
 @extends('layouts.admin')
 
-@section('title', isset($agenda) ? 'Edit Agenda — Admin' : 'Tambah Agenda — Admin')
+@section('title', isset($agenda) ? 'Edit Berita — Admin' : 'Tambah Berita — Admin')
 @section('active', 'agenda')
 
 @section('topbar')
 <header class="admin-topbar">
     <a href="{{ route('admin.agenda.index') }}" class="flex items-center gap-1 text-sm font-bold text-[var(--primary)]">
-        <i class="fa-solid fa-arrow-left"></i> Kembali ke Agenda
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Berita
     </a>
-    <strong><i class="fa-solid fa-calendar-check me-1"></i> {{ isset($agenda) ? 'Edit Agenda Kegiatan' : 'Tambah Agenda Baru' }}</strong>
+    <strong><i class="fa-solid fa-newspaper me-1"></i> {{ isset($agenda) ? 'Edit Berita' : 'Tambah Berita' }}</strong>
 </header>
 @endsection
 
 @section('content')
-<div class="w-full card card-body p-[var(--panel-padding)] rounded-2xl bg-white border" style="border-color:var(--line)">
-    <div class="kicker">Berita Bumdesa</div>
+<div class="w-full card card-body rounded-2xl border bg-white p-[var(--panel-padding)]" style="border-color:var(--line)">
+    <div class="kicker">Informasi Bumdes</div>
     <h1 class="text-2xl font-extrabold" style="color:var(--ink)">
-        <i class="fa-solid fa-calendar-check me-2 text-[var(--primary)]"></i> 
-        {{ isset($agenda) ? 'Edit Berita Bumdesa' : 'Tambah Berita Bumdesa' }}
+        <i class="fa-solid fa-newspaper me-2 text-[var(--primary)]"></i>
+        {{ isset($agenda) ? 'Edit Berita Bumdes' : 'Tambah Berita Bumdes' }}
     </h1>
-    <p class="mt-1 text-sm mb-6" style="color:var(--muted)">
-                {{ isset($agenda) ? 'Perbarui informasi berita Bumdesa.' : 'Isi informasi berita Bumdesa, seperti penjualan harian atau UMKM baru yang bergabung.' }}
+    <p class="mt-1 mb-6 text-sm" style="color:var(--muted)">
+        Tulis informasi singkat seputar penjualan produk, stok, atau perkembangan usaha Bumdes. Berita akan langsung tampil di halaman publik.
     </p>
 
     @if ($errors->any())
@@ -40,136 +40,42 @@
             @method('PUT')
         @endif
 
-        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-4">
-
-            <!-- Judul Agenda -->
-            <div class="form-field min-[641px]:col-span-2">
+        <div class="form-grid grid grid-cols-1 gap-4">
+            <div class="form-field">
                 <label class="label"><i class="fa-solid fa-heading me-1 text-[var(--muted)]"></i> Judul Berita <span class="text-red-500">*</span></label>
-                <input class="input" name="judul" placeholder="Contoh: Rapat Koordinasi Pengurus BUMDes Kuartal III" value="{{ old('judul', $agenda->judul ?? '') }}" required>
+                <input class="input" name="judul" placeholder="Contoh: Produk A dari Toko Bumdes Terjual 1.000 Unit" value="{{ old('judul', $agenda->judul ?? '') }}" required>
             </div>
 
-            <!-- Tanggal Mulai -->
             <div class="form-field">
-                <label class="label"><i class="fa-solid fa-calendar-day me-1 text-[var(--muted)]"></i> Tanggal Mulai</label>
-                <input class="input" type="date" name="tanggal_mulai" value="{{ old('tanggal_mulai', isset($agenda->tanggal_mulai) ? $agenda->tanggal_mulai->format('Y-m-d') : '') }}">
-            </div>
-
-            <!-- Tanggal Selesai -->
-            <div class="form-field">
-                <label class="label"><i class="fa-solid fa-calendar-check me-1 text-[var(--muted)]"></i> Tanggal Selesai</label>
-                <input class="input" type="date" name="tanggal_selesai" value="{{ old('tanggal_selesai', isset($agenda->tanggal_selesai) ? $agenda->tanggal_selesai->format('Y-m-d') : '') }}">
-            </div>
-
-            <!-- Jam Mulai -->
-            <div class="form-field">
-                <label class="label"><i class="fa-solid fa-clock me-1 text-[var(--muted)]"></i> Jam Mulai</label>
-                <input class="input" type="text" name="jam_mulai" placeholder="Contoh: 08:00 WIB" value="{{ old('jam_mulai', $agenda->jam_mulai ?? '08:00 WIB') }}">
-            </div>
-
-            <!-- Jam Selesai -->
-            <div class="form-field">
-                <label class="label"><i class="fa-solid fa-clock me-1 text-[var(--muted)]"></i> Jam Selesai</label>
-                <input class="input" type="text" name="jam_selesai" placeholder="Contoh: 12:00 WIB" value="{{ old('jam_selesai', $agenda->jam_selesai ?? '12:00 WIB') }}">
-            </div>
-
-            <!-- Lokasi Kegiatan -->
-            <div class="form-field">
-                <label class="label"><i class="fa-solid fa-location-dot me-1 text-[var(--muted)]"></i> Lokasi Kegiatan</label>
-                <input class="input" name="lokasi" placeholder="Contoh: Balai Bumdes Desa Marindal / Gedung Bumdes" value="{{ old('lokasi', $agenda->lokasi ?? '') }}">
-            </div>
-
-            <!-- Kategori -->
-            <div class="form-field">
-                <label class="label"><i class="fa-solid fa-tag me-1 text-[var(--muted)]"></i> Kategori Kegiatan</label>
-                <select class="select" name="kategori">
-                    <option value="">Pilih Kategori</option>
-                    @foreach (['Rapat', 'Pelatihan', 'Panen', 'Musyawarah', 'Pameran / Bazaar', 'Kesehatan', 'Sosial', 'Lainnya'] as $kat)
-                        <option value="{{ $kat }}" @selected(old('kategori', $agenda->kategori ?? '') === $kat)>{{ $kat }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Sumber Berita -->
-            <div class="form-field min-[641px]:col-span-2 bg-slate-50/70 p-4 rounded-2xl border" style="border-color:var(--line)">
-                <label class="label mb-2"><i class="fa-solid fa-building me-1 text-[var(--primary)]"></i> Sumber Berita</label>
-                @php
-                    $val = old('penyelenggara', $agenda->penyelenggara ?? 'Bumdes Desa Marindal');
-                @endphp
-                <input name="penyelenggara" class="input" value="{{ $val }}" placeholder="Contoh: Bumdes Desa Marindal">
-            </div>
-
-            <!-- Sasaran Peserta -->
-            <div class="form-field min-[641px]:col-span-2">
-                <label class="label"><i class="fa-solid fa-users me-1 text-[var(--muted)]"></i> Sasaran Peserta</label>
-                <input class="input" name="peserta" placeholder="Contoh: Pengurus BUMDes, Ibu PKK, Warga Umum..." value="{{ old('peserta', $agenda->peserta ?? '') }}">
-            </div>
-
-            <!-- Foto Agenda dengan Pratinjau Langsung -->
-            <div class="form-field min-[641px]:col-span-2">
-                <label class="label"><i class="fa-solid fa-image me-1 text-[var(--muted)]"></i> Foto / Banner Agenda</label>
-                <div class="flex items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
-                    <div class="w-20 h-20 rounded-xl overflow-hidden border bg-white flex items-center justify-center shrink-0">
-                        <img id="agenda-preview" src="{{ isset($agenda) && $agenda->foto ? asset('storage/' . $agenda->foto) : '' }}" class="preview-img w-full h-full object-cover {{ isset($agenda) && $agenda->foto ? '' : 'hidden' }}">
-                        <i id="agenda-placeholder" class="fa-solid fa-calendar-days text-3xl text-slate-300 placeholder-box {{ isset($agenda) && $agenda->foto ? 'hidden' : '' }}"></i>
+                <label class="label"><i class="fa-solid fa-image me-1 text-[var(--muted)]"></i> Foto Berita</label>
+                <div class="mb-3 flex items-center gap-4 rounded-2xl border bg-slate-50/50 p-3" style="border-color:var(--line)">
+                    <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white">
+                        <img id="agenda-preview" src="{{ isset($agenda) && $agenda->foto ? asset('storage/' . $agenda->foto) : '' }}" class="preview-img h-full w-full object-cover {{ isset($agenda) && $agenda->foto ? '' : 'hidden' }}">
+                        <i id="agenda-placeholder" class="fa-solid fa-newspaper text-3xl text-slate-300 placeholder-box {{ isset($agenda) && $agenda->foto ? 'hidden' : '' }}"></i>
                     </div>
                     <div class="text-xs text-[var(--muted)]">
-                        <p class="font-bold text-[var(--ink)] mb-1">Pratinjau Banner Agenda</p>
-                        <p>Unggah foto banner agenda kegiatan (Format: JPG, PNG, WEBP — Max 2MB).</p>
+                        <p class="mb-1 font-bold text-[var(--ink)]">Pratinjau Foto Berita</p>
+                        <p>Format JPG, PNG, atau WEBP — maksimal 2MB.</p>
                     </div>
                 </div>
                 <input class="input" type="file" name="foto" accept="image/*" data-preview="#agenda-preview" data-placeholder="#agenda-placeholder">
             </div>
 
-            <!-- Deskripsi Kegiatan -->
-            <div class="form-field min-[641px]:col-span-2">
-                <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Isi Berita</label>
-                <textarea class="textarea" name="deskripsi" rows="4" placeholder="Tuliskan latar belakang, tujuan, dan informasi lengkap tentang kegiatan ini...">{{ old('deskripsi', $agenda->deskripsi ?? '') }}</textarea>
-            </div>
-
-            <!-- Status -->
             <div class="form-field">
-                <label class="label"><i class="fa-solid fa-toggle-on me-1 text-[var(--muted)]"></i> Status Agenda</label>
-                <select class="select" name="status" required>
-                    @foreach (['Akan Datang', 'Berlangsung', 'Selesai', 'Dibatalkan'] as $st)
-                        <option value="{{ $st }}" @selected(old('status', $agenda->status ?? 'Akan Datang') === $st)>{{ $st }}</option>
-                    @endforeach
-                </select>
+                <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Isi Berita <span class="text-red-500">*</span></label>
+                <textarea class="textarea" name="deskripsi" rows="7" placeholder="Contoh: Produk A dari Toko Bumdes terjual sebanyak 1.000 unit pada pekan ini..." required>{{ old('deskripsi', $agenda->deskripsi ?? '') }}</textarea>
             </div>
-
-            <!-- Tampil di Publik -->
-            <div class="form-field">
-                <label class="label"><i class="fa-solid fa-globe me-1 text-[var(--muted)]"></i> Tampil di Halaman Publik</label>
-                <select class="select" name="tampil_publik" required>
-                    <option value="1" @selected(old('tampil_publik', $agenda->tampil_publik ?? true))>Ya — Tampilkan</option>
-                    <option value="0" @selected(!old('tampil_publik', $agenda->tampil_publik ?? true))>Tidak — Sembunyikan</option>
-                </select>
-            </div>
-
         </div>
 
-        <div class="actions flex items-center gap-3 mt-7">
+        <div class="actions mt-7 flex items-center gap-3">
             <a class="btn ghost flex items-center gap-1.5" href="{{ route('admin.agenda.index') }}">
                 <i class="fa-solid fa-xmark"></i> Batal
             </a>
             <button class="btn flex items-center gap-2" type="submit">
                 <i class="fa-solid fa-floppy-disk"></i>
-                <span>{{ isset($agenda) ? 'Perbarui Agenda' : 'Simpan Agenda' }}</span>
+                <span>{{ isset($agenda) ? 'Perbarui Berita' : 'Publikasikan Berita' }}</span>
             </button>
         </div>
     </form>
 </div>
-
-<script>
-function togglePenyelenggaraInput(type) {
-    const selectBox = document.getElementById('penyelenggara_select_box');
-    const customBox = document.getElementById('penyelenggara_custom_box');
-    if (type === 'Lainnya') {
-        selectBox.classList.add('hidden');
-        customBox.classList.remove('hidden');
-    } else {
-        selectBox.classList.remove('hidden');
-        customBox.classList.add('hidden');
-    }
-}
-</script>
 @endsection

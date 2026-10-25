@@ -26,7 +26,16 @@ Route::controller(UmkmController::class)->group(function () {
 
 Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
 Route::get('/produk-bumdes', function (Request $request) {
+    $search = $request->get('search', '');
+
     $products = BumdesProduct::where('status', 'Tampil')
+        ->when($search, function ($query) use ($search) {
+            $query->where(function ($productQuery) use ($search) {
+                $productQuery->where('nama', 'like', "%{$search}%")
+                    ->orWhere('kategori', 'like', "%{$search}%")
+                    ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        })
         ->orderBy('urutan')
         ->paginate(9)
         ->withQueryString();
@@ -34,6 +43,7 @@ Route::get('/produk-bumdes', function (Request $request) {
     return view('bumdes-products', [
         'setting' => \App\Models\setting::first(),
         'products' => $products,
+        'search' => $search,
     ]);
 })->name('bumdes-products.index');
 
@@ -52,7 +62,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
+Route::middleware(['auth', 'verified'])->prefix('admin')->as('admin.')->group(function () {
     // Default entry point for /admin
     Route::get('/', function () {
         return redirect()->route('admin.dashboard');

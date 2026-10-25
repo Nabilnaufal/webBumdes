@@ -51,7 +51,8 @@ class UserController extends Controller
 
         $validated['password'] = bcrypt($validated['password']);
 
-        User::create($validated);
+        $user = User::create($validated);
+        $user->sendEmailVerificationNotification();
 
         return redirect()->route('admin.users.index')->with('success', 'Pengguna berhasil ditambahkan.');
     }
@@ -78,7 +79,23 @@ class UserController extends Controller
             unset($validated['password']);
         }
 
-        $user->update($validated);
+        $emailChanged = $user->email !== $validated['email'];
+
+        $user->fill($validated);
+
+        if ($emailChanged) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+
+            if (auth()->id() === $user->id) {
+                return redirect()->route('verification.notice');
+            }
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'Pengguna berhasil diperbarui.');
     }

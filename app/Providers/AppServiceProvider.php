@@ -61,25 +61,28 @@ class AppServiceProvider extends ServiceProvider
                 ->salutation("Hormat kami,\n\n**Pengelola Portal $namaDesa**");
         });
 
-        // Custom Formal Email Notification for Email Verification
+        // Custom, logo-free email notification for email verification.
         VerifyEmail::toMailUsing(function ($notifiable, $url) {
-            $namaDesa = 'Bumdes Marindal 2';
+            $namaDesa = 'BumDes Marindal 2';
             try {
                 if (Schema::hasTable('settings')) {
-                    $namaDesa = setting::first()?->nama_desa ?? 'Bumdes Marindal 2';
+                    $namaDesa = setting::first()?->nama_desa ?: $namaDesa;
                 }
             } catch (\Throwable $e) {}
 
             return (new MailMessage)
-                ->subject("[$namaDesa] Verifikasi Alamat Email Akun Anda")
-                ->greeting("Yth. " . ($notifiable->name ?? 'Pengguna Portal') . ",")
-                ->line("Selamat datang di **Portal Resmi $namaDesa**.")
-                ->line("Terima kasih telah mendaftarkan akun Anda. Mohon verifikasi alamat email Anda untuk mengaktifkan akses penuh ke layanan sistem kami:")
-                ->action('Verifikasi Alamat Email', $url)
-                ->line("Jika Anda tidak merasa melakukan pendaftaran akun pada sistem kami, silakan abaikan pesan email ini.")
-                ->salutation("Hormat kami,\n\n**Pengelola Portal $namaDesa**");
+                ->from(config('mail.from.address'), $namaDesa)
+                ->subject("Verifikasi Email — $namaDesa")
+                ->view('emails.verify-email', [
+                    'namaDesa' => $namaDesa,
+                    'namaPenerima' => $notifiable->name ?? 'Pengguna Portal',
+                    'url' => $url,
+                ])
+                ->text('emails.verify-email-text', [
+                    'namaDesa' => $namaDesa,
+                    'namaPenerima' => $notifiable->name ?? 'Pengguna Portal',
+                    'url' => $url,
+                ]);
         });
     }
 }
-
-

@@ -31,14 +31,26 @@ class ProfileController extends Controller
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
 
+        $emailChanged = $user->email !== $validated['email'];
+
         $user->name = $validated['name'];
         $user->email = $validated['email'];
+
+        if ($emailChanged) {
+            $user->email_verified_at = null;
+        }
 
         if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 
         $user->save();
+
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+
+            return redirect()->route('verification.notice');
+        }
 
         return redirect()->route('admin.profile')->with('success', 'Profil Anda berhasil diperbarui.');
     }

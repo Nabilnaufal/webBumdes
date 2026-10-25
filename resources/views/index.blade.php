@@ -104,28 +104,28 @@
                 <a class="btn ghost" href="{{ route('bumdes-products.index') }}">Lihat semua produk Bumdes →</a>
             </div>
 
-            <div class="grid grid-3 gap-[22px] min-w-0 max-[640px]:gap-4 grid-cols-1 min-[641px]:grid-cols-3">
+            <div class="grid grid-3 grid-cols-2 gap-3 min-w-0 min-[641px]:grid-cols-3 min-[641px]:gap-[22px] min-[1100px]:grid-cols-4">
                 @forelse ($bumdesProducts as $i => $product)
                     <a data-aos="fade-up" data-aos-delay="{{ $i * 100 }}"
-                        class="card unit-card overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                        class="card product-card"
                         href="{{ route('bumdes-products.show', $product) }}">
-                        <div class="media relative h-[190px] w-full overflow-hidden">
+                        <div class="product-media media relative aspect-square w-full overflow-hidden">
                             <img class="w-full h-full object-cover saturate-[.95] brightness-[.88] transition-transform duration-500 hover:scale-105"
                                 src="{{ $product->foto ? asset('storage/' . $product->foto) : 'https://placehold.co/800x560/d9ead5/1b4332?text=' . urlencode($product->nama) }}"
                                 alt="{{ $product->nama }}">
                             @if ($product->kategori)
                                 <span
-                                    class="badge absolute left-4 top-4 bg-[rgba(8,24,18,0.78)] text-white backdrop-blur-md px-3 py-1 text-xs font-bold rounded-full border border-white/20">{{ $product->kategori }}</span>
+                                    class="badge absolute left-2 top-2 bg-[rgba(8,24,18,0.78)] px-2 py-1 text-[10px] text-white backdrop-blur-md min-[641px]:left-4 min-[641px]:top-4 min-[641px]:px-3 min-[641px]:text-xs">{{ $product->kategori }}</span>
                             @endif
                         </div>
-                        <div class="card-body p-[var(--panel-padding)] flex flex-col justify-between">
-                            <h3>{{ $product->nama }}</h3>
-                            <p class="mt-[10px] text-sm text-[var(--muted)]">
+                        <div class="product-body card-body p-3 min-[641px]:p-4">
+                            <h3 class="product-title line-clamp-2 text-sm min-[641px]:text-base">{{ $product->nama }}</h3>
+                            <p class="product-price mt-2 text-xs font-bold text-[var(--primary)] min-[641px]:text-sm">
                                 Rp {{ number_format($product->harga, 0, ',', '.') }}{{ $product->satuan ? ' / ' . $product->satuan : '' }}</p>
                         </div>
                     </a>
                 @empty
-                    <div class="min-[641px]:col-span-3 card p-8 text-center text-[var(--muted)]">
+                    <div class="col-span-2 card p-8 text-center text-[var(--muted)] min-[641px]:col-span-3 min-[1100px]:col-span-4">
                         Belum ada produk Bumdes yang ditampilkan.
                     </div>
                 @endforelse

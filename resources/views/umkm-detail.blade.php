@@ -39,27 +39,25 @@
         @if ($products->isEmpty())
             <div class="p-8 text-center text-[var(--muted)] card card-body">Belum ada produk yang ditampilkan untuk UMKM ini.</div>
         @else
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-2 gap-3 min-[641px]:grid-cols-3 min-[1100px]:grid-cols-4 min-[641px]:gap-5">
                 @foreach ($products as $prod)
-                    <div class="card card-body p-[var(--panel-padding)] flex flex-col justify-between" data-aos="fade-up">
-                        <div>
-                            @if ($prod->foto)
-                                <div class="h-48 rounded-xl overflow-hidden mb-4 border" style="border-color:var(--line)">
-                                    <img src="{{ asset('storage/' . $prod->foto) }}" alt="{{ $prod->nama }}" class="w-full h-full object-cover">
-                                </div>
-                            @endif
-                            @if ($prod->kategori)
-                                <span class="badge mb-2 inline-block">{{ $prod->kategori }}</span>
-                            @endif
-                            <h3 class="font-extrabold text-lg">{{ $prod->nama }}</h3>
-                            <p class="text-sm mt-2 text-[var(--muted)] line-clamp-2">{{ $prod->deskripsi ?: 'Tidak ada deskripsi' }}</p>
+                    <div class="card product-card" data-aos="fade-up">
+                        <div class="product-media media relative aspect-square w-full overflow-hidden">
+                            <img src="{{ $prod->foto ? asset('storage/' . $prod->foto) : 'https://placehold.co/800x560/d9ead5/1b4332?text=' . urlencode($prod->nama) }}" alt="{{ $prod->nama }}" class="h-full w-full object-cover">
                         </div>
-                        <div class="mt-4 pt-4 border-t flex items-center justify-between gap-2" style="border-color:var(--line)">
-                            <div>
-                                <span class="text-xs text-[var(--muted)]">Harga</span>
-                                <div class="font-extrabold text-base text-[var(--primary)]">Rp {{ number_format($prod->harga, 0, ',', '.') }} @if($prod->satuan)<span class="text-xs font-normal text-[var(--muted)]">/ {{ $prod->satuan }}</span>@endif</div>
+                        <div class="product-body card-body flex flex-col p-3 min-[641px]:p-4">
+                            @if ($prod->kategori)
+                                <span class="badge mb-2 self-start px-2 py-1 text-[10px] min-[641px]:px-3 min-[641px]:text-xs">{{ $prod->kategori }}</span>
+                            @endif
+                            <h3 class="product-title line-clamp-2 font-extrabold text-sm min-[641px]:text-base">{{ $prod->nama }}</h3>
+                            <p class="product-description mt-2 text-sm text-[var(--muted)] line-clamp-2">{{ $prod->deskripsi ?: 'Tidak ada deskripsi' }}</p>
+                            <div class="product-footer mt-3 flex flex-col items-start gap-2 border-t pt-3 min-[641px]:mt-4 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between min-[641px]:gap-2 min-[641px]:pt-4" style="border-color:var(--line)">
+                                <div>
+                                    <span class="text-[10px] text-[var(--muted)] min-[641px]:text-xs">Harga</span>
+                                    <div class="product-price font-extrabold text-sm text-[var(--primary)] min-[641px]:text-base">Rp {{ number_format($prod->harga, 0, ',', '.') }} @if($prod->satuan)<span class="text-[10px] font-normal text-[var(--muted)] min-[641px]:text-xs">/ {{ $prod->satuan }}</span>@endif</div>
+                                </div>
+                                <a href="{{ route('products.show', [$umkm, $prod]) }}" class="btn ghost !min-h-0 !px-2 !py-1 !text-[10px] min-[641px]:!px-3 min-[641px]:!py-1.5 min-[641px]:!text-xs">Detail</a>
                             </div>
-                            <a href="{{ route('products.show', [$umkm, $prod]) }}" class="btn ghost !py-1.5 !px-3 !text-xs">Detail</a>
                         </div>
                     </div>
                 @endforeach
