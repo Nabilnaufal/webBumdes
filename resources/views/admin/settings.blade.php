@@ -60,11 +60,8 @@
             </div>
             <div class="form-field"><label class="label">Logo Bumdes</label><input name="logo" type="file" accept="image/*" class="input">@if($setting->logo)<img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo" class="mt-3 h-16 w-16 object-contain">@endif</div>
             <div class="form-field"><label class="label">TikTok URL</label><input name="tiktok_url" type="url" class="input" value="{{ old('tiktok_url', $setting->tiktok_url ?? '') }}" placeholder="https://www.tiktok.com/@akun"></div>
-            <div class="form-field"><label class="label">Username TikTok</label><input name="tiktok_username" class="input" value="{{ old('tiktok_username', $setting->tiktok_username ?? '') }}" placeholder="@akun_tiktok"></div>
             <div class="form-field"><label class="label">Facebook URL</label><input name="facebook_url" type="url" class="input" value="{{ old('facebook_url', $setting->facebook_url ?? '') }}" placeholder="https://facebook.com/akun"></div>
-            <div class="form-field"><label class="label">Username Facebook</label><input name="facebook_username" class="input" value="{{ old('facebook_username', $setting->facebook_username ?? '') }}" placeholder="Nama Halaman Facebook"></div>
             <div class="form-field"><label class="label">Instagram URL</label><input name="instagram_url" type="url" class="input" value="{{ old('instagram_url', $setting->instagram_url ?? '') }}" placeholder="https://instagram.com/akun"></div>
-            <div class="form-field"><label class="label">Username Instagram</label><input name="instagram_username" class="input" value="{{ old('instagram_username', $setting->instagram_username ?? '') }}" placeholder="@akun_instagram"></div>
         </div>
 
         <div class="mt-7">

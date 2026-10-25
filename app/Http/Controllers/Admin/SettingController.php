@@ -32,9 +32,6 @@ class SettingController extends Controller
             'tiktok_url' => ['nullable', 'url', 'max:255'],
             'facebook_url' => ['nullable', 'url', 'max:255'],
             'instagram_url' => ['nullable', 'url', 'max:255'],
-            'tiktok_username' => ['nullable', 'string', 'max:100'],
-            'facebook_username' => ['nullable', 'string', 'max:100'],
-            'instagram_username' => ['nullable', 'string', 'max:100'],
         ]);
 
         $setting = setting::firstOrCreate(['id' => 1]);
@@ -48,9 +45,6 @@ class SettingController extends Controller
             'tiktok_url' => $request->tiktok_url,
             'facebook_url' => $request->facebook_url,
             'instagram_url' => $request->instagram_url,
-            'tiktok_username' => $request->tiktok_username,
-            'facebook_username' => $request->facebook_username,
-            'instagram_username' => $request->instagram_username,
         ];
         if ($request->hasFile('logo')) {
             if ($setting->logo) \Illuminate\Support\Facades\Storage::disk('public')->delete($setting->logo);
