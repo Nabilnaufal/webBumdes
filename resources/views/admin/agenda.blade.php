@@ -68,7 +68,7 @@
     @else
         @if ($search || $status)
             <p class="text-xs text-[var(--muted)] mb-4">
-                Menampilkan <strong>{{ $agendas->count() }}</strong> hasil
+                Menampilkan <strong>{{ $agendas->total() }}</strong> hasil
                 @if ($search)
                     untuk "<strong>{{ $search }}</strong>"
                 @endif
@@ -155,5 +155,8 @@
                 </div>
             @endforeach
         </div>
+        @if ($agendas->hasPages())
+            <div class="mt-6">{{ $agendas->links() }}</div>
+        @endif
     @endif
 @endsection

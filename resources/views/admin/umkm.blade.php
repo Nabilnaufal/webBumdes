@@ -55,7 +55,7 @@
     @else
         @if ($search || $status)
             <p class="text-xs text-[var(--muted)] mb-3">
-                Menampilkan <strong>{{ $umkms->count() }}</strong> hasil
+                Menampilkan <strong>{{ $umkms->total() }}</strong> hasil
                 @if ($search) untuk "<strong>{{ $search }}</strong>"@endif
                 @if ($status) · Status: <strong>{{ $status }}</strong>@endif
             </p>
@@ -89,6 +89,9 @@
                 </tbody>
             </table>
         </div>
+        @if ($umkms->hasPages())
+            <div class="mt-6">{{ $umkms->links() }}</div>
+        @endif
     @endif
 </div>
 @endsection

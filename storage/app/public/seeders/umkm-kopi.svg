@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#3f2a1d"/><stop offset="1" stop-color="#d99b52"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/><circle cx="980" cy="120" r="190" fill="#f5d39b" opacity=".25"/><circle cx="1050" cy="680" r="260" fill="#24170f" opacity=".25"/>
+  <path d="M415 530h370l-38 105H453z" fill="#f5e6c8"/><path d="M445 530c15-170 295-170 310 0" fill="#fff6e5" stroke="#402517" stroke-width="18"/><path d="M716 565c145-15 170 125 20 105" fill="none" stroke="#fff6e5" stroke-width="28"/><ellipse cx="565" cy="320" rx="105" ry="150" fill="#6f3b22" transform="rotate(-28 565 320)"/><path d="M525 190c55 90 58 180 15 260" fill="none" stroke="#d99b52" stroke-width="16"/><text x="70" y="105" fill="#fff8ec" font-size="55" font-family="Arial,sans-serif" font-weight="700">KOPI LERENG</text><text x="73" y="166" fill="#ffe0aa" font-size="30" font-family="Arial,sans-serif">UMKM MARINDAL 2</text>
+</svg>

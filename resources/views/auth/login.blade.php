@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Admin - Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}</title>
+    <title>Login Admin - {{ $setting?->nama_desa ?? 'Bumdes Marindal 2' }}</title>
     @include('partials.favicon')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -48,6 +48,13 @@
             font-weight: 800;
             margin-bottom: 12px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .login-brand-mark img {
+            width: 100%;
+            height: 100%;
+            padding: 6px;
+            object-fit: contain;
         }
 
         .login-brand h1 {
@@ -222,8 +229,14 @@
     <div class="login-wrapper">
         <div class="login-box">
             <div class="login-brand">
-                <div class="login-brand-mark">DS</div>
-                <h1>Bumdes Desa Marindal {{ $setting->nama_desa ?? '' }}</h1>
+                <div class="login-brand-mark">
+                    @if ($setting?->logo)
+                        <img src="{{ asset('storage/' . ltrim($setting->logo, '/')) }}" alt="Logo {{ $setting->nama_desa ?? 'Bumdes' }}">
+                    @else
+                        DS
+                    @endif
+                </div>
+                <h1>{{ $setting?->nama_desa ?? 'Bumdes Marindal 2' }}</h1>
                 <p>Masuk ke Panel Pengelolaan Admin</p>
             </div>
 
@@ -281,10 +294,6 @@
                     <span>Masuk ke Panel Admin</span>
                 </button>
             </form>
-
-            <div class="mt-4 text-center text-xs text-(--muted)">
-                Belum punya akun? <a href="{{ route('register') }}" class="forgot-link">Daftar Akun Baru</a>
-            </div>
 
             <a class="back-link" href="{{ route('home') }}">
                 <i class="fa-solid fa-arrow-left"></i>

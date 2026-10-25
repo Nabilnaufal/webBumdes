@@ -30,7 +30,8 @@ class AgendaController extends Controller
             })
             ->when($status, fn ($q) => $q->where('status', $status))
             ->latest()
-            ->get();
+            ->paginate(9)
+            ->withQueryString();
 
         return view('admin.agenda', compact('setting', 'agendas', 'search', 'status'));
     }

@@ -29,7 +29,8 @@ class UmkmController extends Controller
             })
             ->when($status, fn ($q) => $q->where('status', $status))
             ->latest()
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.umkm', compact('setting', 'umkms', 'search', 'status'));
     }
@@ -44,9 +45,13 @@ class UmkmController extends Controller
     public function show(Umkm $umkm): View
     {
         $setting = setting::first();
-        $umkm->load('products');
+        $umkm->loadCount('products');
+        $products = $umkm->products()
+            ->latest()
+            ->paginate(10, ['*'], 'products_page')
+            ->withQueryString();
 
-        return view('admin.umkm-detail', compact('setting', 'umkm'));
+        return view('admin.umkm-detail', compact('setting', 'umkm', 'products'));
     }
 
     public function edit(Umkm $umkm): View

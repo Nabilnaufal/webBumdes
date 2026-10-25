@@ -45,7 +45,7 @@
 
         @if ($search || $kategori)
             <p class="text-sm mt-3" style="color:var(--muted)">
-                Menampilkan <strong>{{ $agendas->count() }}</strong> berita
+                Menampilkan <strong>{{ $agendas->total() }}</strong> berita
                 @if ($search) untuk "<strong style="color:var(--ink)">{{ $search }}</strong>"@endif
                 @if ($kategori) · Kategori: <strong style="color:var(--ink)">{{ $kategori }}</strong>@endif
             </p>
@@ -119,6 +119,9 @@
                     </div>
                 @endforeach
             </div>
+            @if ($agendas->hasPages())
+                <div class="mt-8">{{ $agendas->links() }}</div>
+            @endif
         @endif
     </div>
 </section>

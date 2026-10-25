@@ -25,8 +25,11 @@ Route::controller(UmkmController::class)->group(function () {
 });
 
 Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
-Route::get('/produk-bumdes', function () {
-    $products = BumdesProduct::where('status', 'Tampil')->orderBy('urutan')->get();
+Route::get('/produk-bumdes', function (Request $request) {
+    $products = BumdesProduct::where('status', 'Tampil')
+        ->orderBy('urutan')
+        ->paginate(9)
+        ->withQueryString();
 
     return view('bumdes-products', [
         'setting' => \App\Models\setting::first(),

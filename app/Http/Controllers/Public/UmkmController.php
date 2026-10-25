@@ -26,7 +26,8 @@ class UmkmController extends Controller
                 });
             })
             ->latest()
-            ->get();
+            ->paginate(9)
+            ->withQueryString();
 
         return view('umkm', compact('setting', 'umkms', 'search'));
     }
@@ -41,7 +42,8 @@ class UmkmController extends Controller
         $products = $umkm->products()
             ->where('status', 'Tampil')
             ->orderBy('urutan', 'asc')
-            ->get();
+            ->paginate(6)
+            ->withQueryString();
 
         return view('umkm-detail', compact('setting', 'umkm', 'products'));
     }

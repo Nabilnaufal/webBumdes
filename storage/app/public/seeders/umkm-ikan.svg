@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1e5571"/><stop offset="1" stop-color="#73b7bf"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/><path d="M0 550q170-100 340 0t340 0 520 0v250H0z" fill="#16485b" opacity=".6"/><path d="M330 430q150-150 310 0-160 120-310 0z" fill="#d78a45" stroke="#542e1d" stroke-width="18"/><path d="M640 430l110-90v180z" fill="#b96d37" stroke="#542e1d" stroke-width="18"/><circle cx="410" cy="405" r="12" fill="#fff"/><path d="M340 470q150 70 290 0" fill="none" stroke="#8c4b2c" stroke-width="14"/><text x="70" y="105" fill="#efffff" font-size="54" font-family="Arial,sans-serif" font-weight="700">IKAN ASAP BERKAH</text><text x="73" y="166" fill="#d3f7f3" font-size="30" font-family="Arial,sans-serif">OLAHAN HASIL PERAIRAN LOKAL</text>
+</svg>

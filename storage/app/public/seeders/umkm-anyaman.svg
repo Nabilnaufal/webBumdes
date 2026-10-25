@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9b6b32"/><stop offset="1" stop-color="#ead59a"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/><path d="M0 570Q280 430 570 600t630-20v220H0z" fill="#5d3d21" opacity=".3"/><ellipse cx="610" cy="460" rx="260" ry="190" fill="#c9944c" stroke="#5a371b" stroke-width="18"/><path d="M370 410l240-150 240 150M420 445l190-120 190 120M400 500l210-130 210 130M470 550l140-95 140 95" fill="none" stroke="#f4dc9e" stroke-width="14"/><path d="M390 410v250M450 370v280M520 330v310M600 300v350M680 330v310M750 370v280M820 410v250" stroke="#70451f" stroke-width="10" opacity=".7"/><text x="70" y="105" fill="#fff7df" font-size="52" font-family="Arial,sans-serif" font-weight="700">ANYAMAN RASA</text><text x="73" y="166" fill="#fff0bd" font-size="30" font-family="Arial,sans-serif">KERAJINAN TANGAN DESA</text>
+</svg>

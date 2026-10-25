@@ -21,7 +21,9 @@ class BumdesProductController extends Controller
         $products = BumdesProduct::query()
             ->when($search, fn ($q) => $q->where(fn ($q) => $q->where('nama', 'like', "%{$search}%")->orWhere('kategori', 'like', "%{$search}%")))
             ->when($status, fn ($q) => $q->where('status', $status))
-            ->orderBy('urutan')->latest()->get();
+            ->orderBy('urutan')->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.bumdes-products', compact('setting', 'products', 'search', 'status'));
     }

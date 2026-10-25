@@ -60,7 +60,7 @@
             </div>
             <div class="flex justify-between items-center py-1 border-t" style="border-color:var(--line)">
                 <span style="color:var(--muted)">Jumlah Produk</span>
-                <strong class="text-[var(--primary)] font-extrabold">{{ $umkm->products ? $umkm->products->count() : 0 }} Produk</strong>
+                <strong class="text-[var(--primary)] font-extrabold">{{ $umkm->products_count }} Produk</strong>
             </div>
         </div>
     </div>
@@ -79,7 +79,7 @@
         </a>
     </div>
 
-    @if (!$umkm->products || $umkm->products->isEmpty())
+    @if ($products->isEmpty())
         <div class="p-8 text-center border border-dashed rounded-xl bg-slate-50/50" style="border-color:var(--line)">
             <div class="w-12 h-12 rounded-full bg-emerald-100 text-[var(--primary)] flex items-center justify-center mx-auto mb-3 text-xl">
                 <i class="fa-solid fa-box-open"></i>
@@ -105,7 +105,7 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y" style="divide-color:var(--line)">
-                    @foreach ($umkm->products as $product)
+                    @foreach ($products as $product)
                         <tr class="hover:bg-slate-50/50 transition-colors">
                             <td class="py-3.5 px-4 font-bold">
                                 <div class="flex items-center gap-3">
@@ -161,6 +161,9 @@
                 </tbody>
             </table>
         </div>
+        @if ($products->hasPages())
+            <div class="mt-6">{{ $products->links() }}</div>
+        @endif
     @endif
 </div>
 @endsection

@@ -27,7 +27,8 @@ class UserController extends Controller
             })
             ->when($role, fn ($q) => $q->where('role', $role))
             ->latest()
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.users', compact('setting', 'users', 'search', 'role'));
     }

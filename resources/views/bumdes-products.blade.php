@@ -34,6 +34,9 @@
                 <div class="card p-8 text-center text-[var(--muted)] min-[641px]:col-span-2 min-[961px]:col-span-3">Belum ada produk Bumdes yang ditampilkan.</div>
             @endforelse
         </div>
+        @if ($products->hasPages())
+            <div class="mt-8">{{ $products->links() }}</div>
+        @endif
     </div>
 </section>
 @endsection

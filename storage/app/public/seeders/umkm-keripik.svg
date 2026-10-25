@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d9621d"/><stop offset="1" stop-color="#f4c24e"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/><path d="M0 570q240-180 470 0t730 0v230H0z" fill="#8f2f19" opacity=".35"/><path d="M450 215h280l75 385H375z" fill="#fff1bd" stroke="#782d1c" stroke-width="18"/><path d="M425 335h330M450 420h325M470 510h320" stroke="#e35b1f" stroke-width="18"/><path d="M520 290l70 35 75-35" fill="none" stroke="#fff" stroke-width="12"/><circle cx="185" cy="180" r="70" fill="#f7dc72"/><circle cx="185" cy="180" r="38" fill="#d8812d"/><text x="70" y="690" fill="#fff6d9" font-size="50" font-family="Arial,sans-serif" font-weight="700">KERIPIK MAKMUR</text>
+</svg>

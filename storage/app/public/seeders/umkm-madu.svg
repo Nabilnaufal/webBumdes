@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#553011"/><stop offset="1" stop-color="#e7a72d"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/><path d="M0 500q180-190 350 0t350 0 500 0v300H0z" fill="#24170d" opacity=".45"/><path d="M420 260h250v310q-125 75-250 0z" fill="#e6aa2c" stroke="#3d210f" stroke-width="18"/><path d="M450 340h190M450 415h190M450 490h190" stroke="#ffe48b" stroke-width="18"/><path d="M805 220l75-50 75 50-75 50zM805 300l75-50 75 50-75 50zM805 380l75-50 75 50-75 50z" fill="#f5bf3f" stroke="#4d2910" stroke-width="10"/><text x="70" y="105" fill="#fff3bb" font-size="56" font-family="Arial,sans-serif" font-weight="700">MADU HUTAN</text><text x="73" y="166" fill="#ffe08b" font-size="30" font-family="Arial,sans-serif">MANIS ALAMI DARI DESA</text>
+</svg>

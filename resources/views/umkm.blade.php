@@ -40,7 +40,7 @@
         @if ($search)
             <p class="text-sm mt-3" style="color:var(--muted)">
                 Hasil pencarian untuk "<strong style="color:var(--ink)">{{ $search }}</strong>" —
-                <strong>{{ $umkms->count() }}</strong> UMKM ditemukan
+                <strong>{{ $umkms->total() }}</strong> UMKM ditemukan
             </p>
         @endif
     </div>
@@ -77,6 +77,9 @@
                 </div>
             @endforelse
         </div>
+        @if ($umkms->hasPages())
+            <div class="mt-8">{{ $umkms->links() }}</div>
+        @endif
     </div>
 </section>
 @endsection

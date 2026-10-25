@@ -29,7 +29,8 @@ class AgendaController extends Controller
             })
             ->when($kategori, fn ($q) => $q->where('kategori', $kategori))
             ->latest()
-            ->get();
+            ->paginate(9)
+            ->withQueryString();
 
         $kategoriList = Agenda::where('tampil_publik', true)
             ->whereNotNull('kategori')
