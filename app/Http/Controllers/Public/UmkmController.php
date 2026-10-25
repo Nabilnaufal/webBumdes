@@ -41,7 +41,6 @@ class UmkmController extends Controller
         $setting  = setting::first();
         $products = $umkm->products()
             ->where('status', 'Tampil')
-            ->orderBy('urutan', 'asc')
             ->paginate(6)
             ->withQueryString();
 

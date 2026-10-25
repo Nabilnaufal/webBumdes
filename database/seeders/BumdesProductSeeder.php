@@ -17,13 +17,11 @@ class BumdesProductSeeder extends Seeder
             ['nama' => 'Paket Oleh-oleh Marindal', 'kategori' => 'Produk Lokal', 'harga' => 125000, 'satuan' => 'paket', 'foto' => 'seeders/bumdes-oleh.svg', 'deskripsi' => 'Kurasi camilan, kopi, dan kerajinan terbaik dari UMKM desa.'],
         ];
 
-        foreach ($products as $position => $product) {
+        foreach ($products as $product) {
             BumdesProduct::updateOrCreate(
                 ['nama' => $product['nama']],
                 array_merge($product, [
                     'status' => 'Tampil',
-                    'urutan' => $position + 1,
-                    'tampil_beranda' => true,
                 ])
             );
         }

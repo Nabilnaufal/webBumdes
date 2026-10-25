@@ -63,7 +63,7 @@
         <div class="table-wrap overflow-auto">
             <table class="table w-full text-left border-collapse">
                 <thead><tr class="border-b" style="border-color:var(--line)">
-                    <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Nama Usaha</th>
+                    <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Foto & Nama Usaha</th>
                     <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Kategori</th>
                     <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Pemilik</th>
                     <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Status</th>
@@ -72,7 +72,23 @@
                 <tbody class="divide-y" style="divide-color:var(--line)">
                     @foreach ($umkms as $umkm)
                         <tr class="hover:bg-slate-50/50 transition-colors">
-                            <td class="py-3.5 px-4 font-bold"><a href="{{ route('admin.umkm.show', $umkm) }}" class="text-[var(--primary)] hover:underline">{{ $umkm->nama }}</a></td>
+                            <td class="py-3.5 px-4 font-bold">
+                                <div class="flex min-w-[220px] items-center gap-3">
+                                    @if ($umkm->foto)
+                                        <img
+                                            src="{{ asset('storage/' . $umkm->foto) }}"
+                                            alt="Foto {{ $umkm->nama }}"
+                                            class="h-11 w-11 shrink-0 rounded-xl border object-cover"
+                                            style="border-color:var(--line)"
+                                        >
+                                    @else
+                                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-emerald-50 text-[var(--primary)]" style="border-color:var(--line)">
+                                            <i class="fa-solid fa-store"></i>
+                                        </div>
+                                    @endif
+                                    <a href="{{ route('admin.umkm.show', $umkm) }}" class="text-[var(--primary)] hover:underline">{{ $umkm->nama }}</a>
+                                </div>
+                            </td>
                             <td class="py-3.5 px-4 text-sm text-[var(--muted)]">{{ $umkm->kategori ?: '-' }}</td>
                             <td class="py-3.5 px-4 text-sm text-[var(--muted)]">{{ $umkm->pemilik ?: '-' }}</td>
                             <td class="py-3.5 px-4 text-sm"><span class="inline-flex items-center text-xs font-bold px-2.5 py-0.5 rounded-full {{ $umkm->status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' }}">{{ $umkm->status }}</span></td>

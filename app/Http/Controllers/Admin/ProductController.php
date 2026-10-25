@@ -79,8 +79,6 @@ class ProductController extends Controller
             'deskripsi'      => ['nullable', 'string'],
             'foto'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'status'         => ['required', 'in:Tampil,Draft,Stok Habis'],
-            'urutan'         => ['required', 'integer', 'min:1'],
-            'tampil_beranda' => ['required', 'boolean'],
         ]);
     }
 }

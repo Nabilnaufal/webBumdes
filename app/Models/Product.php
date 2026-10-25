@@ -10,9 +10,7 @@ class Product extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'tampil_beranda' => 'boolean',
         'harga' => 'integer',
-        'urutan' => 'integer',
     ];
 
     public function umkm(): BelongsTo

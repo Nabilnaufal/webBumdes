@@ -21,7 +21,7 @@ class BumdesProductController extends Controller
         $products = BumdesProduct::query()
             ->when($search, fn ($q) => $q->where(fn ($q) => $q->where('nama', 'like', "%{$search}%")->orWhere('kategori', 'like', "%{$search}%")))
             ->when($status, fn ($q) => $q->where('status', $status))
-            ->orderBy('urutan')->latest()
+            ->latest()
             ->paginate(10)
             ->withQueryString();
 
@@ -68,8 +68,6 @@ class BumdesProductController extends Controller
             'deskripsi' => ['nullable', 'string'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'status' => ['required', 'in:Tampil,Draft,Stok Habis'],
-            'urutan' => ['required', 'integer', 'min:1'],
-            'tampil_beranda' => ['required', 'boolean'],
         ]);
 
         if ($request->hasFile('foto')) {

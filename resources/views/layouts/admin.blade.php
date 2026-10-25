@@ -11,6 +11,15 @@
     @stack('styles')
 </head>
 <body class="admin-body antialiased selection:bg-sky-300/30 selection:text-white">
+    <div class="admin-mobile-bar" aria-label="Navigasi panel administrasi">
+        <button class="admin-menu" type="button" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Buka menu">☰</button>
+        <div class="admin-mobile-identity">
+            <span>Panel {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</span>
+            <strong>{{ $setting->nama_desa ?? 'Bumdes Marindal 2' }}</strong>
+        </div>
+    </div>
+    <div class="admin-menu-backdrop" aria-hidden="true"></div>
+
     <div class="admin-shell grid grid-cols-1 min-[961px]:grid-cols-[260px_minmax(0,1fr)] min-h-screen">
         @include('partials.admin-sidebar', ['activePage' => trim($__env->yieldContent('active', ''))])
 

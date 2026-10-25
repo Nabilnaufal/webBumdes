@@ -100,7 +100,6 @@
                         <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Harga</th>
                         <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Satuan</th>
                         <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Status</th>
-                        <th class="py-3 px-4 text-xs uppercase" style="color:var(--muted)">Beranda</th>
                         <th class="py-3 px-4 text-xs uppercase text-right" style="color:var(--muted)">Aksi</th>
                     </tr>
                 </thead>
@@ -118,9 +117,6 @@
                                     @endif
                                     <div>
                                         <div class="text-sm font-bold text-[var(--ink)]">{{ $product->nama }}</div>
-                                        @if ($product->urutan)
-                                            <div class="text-[11px] text-[var(--muted)]">Urutan: {{ $product->urutan }}</div>
-                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -134,15 +130,6 @@
                                     {{ $product->status === 'Tampil' ? 'bg-green-600 text-white' : ($product->status === 'Stok Habis' ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700') }}">
                                     {{ $product->status }}
                                 </span>
-                            </td>
-                            <td class="py-3.5 px-4 text-sm">
-                                @if ($product->tampil_beranda)
-                                    <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                        <i class="fa-solid fa-star text-amber-500 text-[10px]"></i> Ya
-                                    </span>
-                                @else
-                                    <span class="text-xs text-[var(--muted)]">Tidak</span>
-                                @endif
                             </td>
                             <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                 <a href="{{ route('admin.products.edit', [$umkm, $product]) }}" class="btn ghost !py-1 !px-2.5 !text-xs">

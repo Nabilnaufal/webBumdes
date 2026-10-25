@@ -36,7 +36,7 @@ Route::get('/produk-bumdes', function (Request $request) {
                     ->orWhere('deskripsi', 'like', "%{$search}%");
             });
         })
-        ->orderBy('urutan')
+        ->latest()
         ->paginate(9)
         ->withQueryString();
 

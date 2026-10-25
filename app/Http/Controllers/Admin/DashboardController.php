@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
+use App\Models\BumdesProduct;
 use App\Models\PageView;
 use App\Models\Product;
 use App\Models\setting;
@@ -18,9 +19,10 @@ class DashboardController extends Controller
     {
         $setting = setting::first();
 
-        $totalUmkm    = Umkm::count();
-        $totalProduk  = Product::count();
-        $totalBerita  = Agenda::count();
+        $totalUmkm         = Umkm::count();
+        $totalProdukUmkm   = Product::count();
+        $totalBerita       = Agenda::count();
+        $totalProdukBumdes = BumdesProduct::count();
 
         $latestUmkms   = Umkm::latest()->take(5)->get();
         $latestAgendas = Agenda::latest()->take(5)->get();
@@ -66,8 +68,9 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'setting',
             'totalUmkm',
-            'totalProduk',
+            'totalProdukUmkm',
             'totalBerita',
+            'totalProdukBumdes',
             'latestUmkms',
             'latestAgendas',
             'chartLabels',

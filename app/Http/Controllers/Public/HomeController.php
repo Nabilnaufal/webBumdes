@@ -15,8 +15,9 @@ class HomeController extends Controller
         $setting = setting::first();
 
         $bumdesProducts = BumdesProduct::where('status', 'Tampil')
-            ->where('tampil_beranda', true)
-            ->orderBy('urutan')->limit(6)->get();
+            ->latest()
+            ->limit(6)
+            ->get();
 
         $umkms = Umkm::where('status', 'Aktif')
             ->orderBy('tampil_beranda', 'desc')

@@ -70,27 +70,23 @@
                     @endforeach
                 </select>
             </div>
-            <div class="form-field">
-                <label class="label" for="urutan">Urutan</label>
-                <input id="urutan" class="input" type="number" min="1" name="urutan" value="{{ old('urutan', $product->urutan ?? 1) }}" required>
-            </div>
             <div class="form-field min-[641px]:col-span-2">
                 <label class="label" for="foto">Foto Produk</label>
-                <input id="foto" class="input" type="file" name="foto" accept="image/*">
-                @if (isset($product) && $product->foto)
-                    <img class="mt-3 h-24 w-24 rounded-xl border object-cover" style="border-color:var(--line)" src="{{ asset('storage/' . $product->foto) }}" alt="{{ $product->nama }}">
-                @endif
+                <div class="flex flex-wrap items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
+                    <div class="w-20 h-20 rounded-xl overflow-hidden border bg-white flex items-center justify-center shrink-0" style="border-color:var(--line)">
+                        <img id="bumdes-product-preview" src="{{ isset($product) && $product->foto ? asset('storage/' . $product->foto) : '' }}" class="preview-img w-full h-full object-cover {{ isset($product) && $product->foto ? '' : 'hidden' }}" alt="{{ $product->nama ?? 'Pratinjau produk Bumdes' }}">
+                        <i id="bumdes-product-placeholder" class="fa-solid fa-image text-3xl text-slate-300 placeholder-box {{ isset($product) && $product->foto ? 'hidden' : '' }}"></i>
+                    </div>
+                    <div class="min-w-0 flex-1 text-xs text-[var(--muted)]">
+                        <p class="font-bold text-[var(--ink)] mb-1">Pratinjau Foto Produk</p>
+                        <p class="break-words">Pilih foto produk Bumdes (JPG, PNG, WEBP — Maksimal 2MB).</p>
+                    </div>
+                </div>
+                <input id="foto" class="input" type="file" name="foto" accept="image/*" data-preview="#bumdes-product-preview" data-placeholder="#bumdes-product-placeholder">
             </div>
             <div class="form-field min-[641px]:col-span-2">
                 <label class="label" for="deskripsi">Deskripsi</label>
                 <textarea id="deskripsi" class="textarea" name="deskripsi" rows="5">{{ old('deskripsi', $product->deskripsi ?? '') }}</textarea>
-            </div>
-            <div class="form-field min-[641px]:col-span-2 max-w-sm">
-                <label class="label" for="tampil_beranda">Tampil di Beranda</label>
-                <select id="tampil_beranda" class="select" name="tampil_beranda">
-                    <option value="1" @selected(old('tampil_beranda', $product->tampil_beranda ?? true))>Ya</option>
-                    <option value="0" @selected(!old('tampil_beranda', $product->tampil_beranda ?? true))>Tidak</option>
-                </select>
             </div>
             <div class="flex flex-wrap items-center gap-3 border-t pt-6 min-[641px]:col-span-2" style="border-color:var(--line)">
                 <a class="btn ghost" href="{{ route('admin.bumdes-products.index') }}">Batal</a>

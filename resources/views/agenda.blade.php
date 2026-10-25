@@ -11,7 +11,7 @@
 <section class="page-hero" data-aos="fade-up">
     <div class="container">
         <div class="kicker">Informasi Bumdes</div>
-        <h1>Berita Bumdesa {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}</h1>
+        <h1>Berita  {{ $setting->nama_desa ?? 'Bumdes Desa Marindal' }}</h1>
         <p>Informasi terbaru tentang penjualan produk, stok, dan perkembangan usaha Bumdes serta UMKM mitra.</p>
     </div>
 </section>

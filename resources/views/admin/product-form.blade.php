@@ -95,23 +95,17 @@
         </select>
       </div>
 
-      <!-- Urutan Tampil -->
-      <div class="form-field">
-        <label class="label"><i class="fa-solid fa-arrow-down-1-9 me-1 text-[var(--muted)]"></i> Urutan Prioritas Tampil</label>
-        <input class="input" type="number" min="1" name="urutan" value="{{ old('urutan', $product->urutan ?? 1) }}">
-      </div>
-
       <!-- Foto Produk dengan Pratinjau Langsung -->
       <div class="form-field col-span-full">
         <label class="label"><i class="fa-solid fa-image me-1 text-[var(--muted)]"></i> Foto Produk</label>
-        <div class="flex items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
+        <div class="flex flex-wrap items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
           <div class="w-20 h-20 rounded-xl overflow-hidden border bg-white flex items-center justify-center shrink-0">
             <img id="product-preview" src="{{ isset($product) && $product->foto ? asset('storage/' . $product->foto) : '' }}" class="preview-img w-full h-full object-cover {{ isset($product) && $product->foto ? '' : 'hidden' }}">
             <i id="product-placeholder" class="fa-solid fa-image text-3xl text-slate-300 placeholder-box {{ isset($product) && $product->foto ? 'hidden' : '' }}"></i>
           </div>
-          <div class="text-xs text-[var(--muted)]">
+          <div class="min-w-0 flex-1 text-xs text-[var(--muted)]">
             <p class="font-bold text-[var(--ink)] mb-1">Pratinjau Foto Produk</p>
-            <p>Pilih foto produk berkualitas tinggi (JPG, PNG, WEBP — Maksimal 2MB).</p>
+            <p class="break-words">Pilih foto produk berkualitas tinggi (JPG, PNG, WEBP — Maksimal 2MB).</p>
           </div>
         </div>
         <input class="input" type="file" name="foto" accept="image/*" data-preview="#product-preview" data-placeholder="#product-placeholder">
@@ -121,16 +115,6 @@
       <div class="form-field col-span-full">
         <label class="label"><i class="fa-solid fa-file-lines me-1 text-[var(--muted)]"></i> Deskripsi & Keunggulan Produk</label>
         <textarea class="textarea" name="deskripsi" placeholder="Tuliskan komposisi, rasa, varian, kemasan, atau cara penyimpanan...">{{ old('deskripsi', $product->deskripsi ?? '') }}</textarea>
-      </div>
-
-      <!-- Checkbox Unggulan Beranda -->
-      <div class="form-field col-span-full">
-        <label class="label"><i class="fa-solid fa-star me-1 text-[var(--muted)]"></i> Produk Unggulan Beranda</label>
-        <select class="select" name="tampil_beranda">
-          @php $tb = old('tampil_beranda', $product->tampil_beranda ?? false); @endphp
-          <option value="1" {{ $tb ? 'selected' : '' }}>Ya — Tampilkan di Beranda Publik sebagai Produk Pilihan</option>
-          <option value="0" {{ !$tb ? 'selected' : '' }}>Tidak — Hanya Tampil di Halaman UMKM Ini</option>
-        </select>
       </div>
 
     </div>

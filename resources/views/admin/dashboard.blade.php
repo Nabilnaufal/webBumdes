@@ -42,9 +42,9 @@
             <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Terdaftar</span>
         </div>
         <div class="card widget p-6 rounded-2xl bg-white border border-[var(--line)] shadow-sm">
-            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Total Produk</span>
-            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalProduk, 0, ',', '.') }}</strong>
-            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Katalog Aktif</span>
+            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Produk UMKM</span>
+            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalProdukUmkm, 0, ',', '.') }}</strong>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Katalog UMKM</span>
         </div>
         <div class="card widget p-6 rounded-2xl bg-white border border-[var(--line)] shadow-sm">
             <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Total Berita</span>
@@ -52,9 +52,9 @@
             <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Berita Bumdesa</span>
         </div>
         <div class="card widget p-6 rounded-2xl bg-white border border-[var(--line)] shadow-sm">
-            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Berita Bumdesa</span>
-            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalBerita, 0, ',', '.') }}</strong>
-            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Publik</span>
+            <span class="meta text-xs uppercase tracking-wider text-[var(--muted)] font-bold">Produk Bumdes</span>
+            <strong class="block text-3xl font-extrabold text-[var(--primary)] mt-2">{{ number_format($totalProdukBumdes, 0, ',', '.') }}</strong>
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mt-3">Katalog Bumdes</span>
         </div>
     </div>
 

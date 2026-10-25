@@ -11,12 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
     target.setAttribute("aria-hidden", String(!open));
   };
 
-  const bindMenu = (button, target, bar) => {
+  const bindMenu = (button, target, bar, backdrop) => {
     if (!button || !target) return;
     button.addEventListener("click", () => {
       const open = !target.classList.contains("open");
       target.classList.toggle("open", open);
+      backdrop?.classList.toggle("open", open);
       button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      target.setAttribute("aria-hidden", String(!open));
       button.textContent = open ? "×" : "☰";
       bar?.classList.remove("nav-hidden");
     });
@@ -42,7 +45,10 @@ document.addEventListener("DOMContentLoaded", () => {
   bindMenu(menu, panel, header);
 
   const adminTopbar = $(".admin-topbar");
+  const mobileAdminBar = $(".admin-mobile-bar");
   const adminSidebar = $(".admin-sidebar");
+  const adminBackdrop = $(".admin-menu-backdrop");
+  const adminClose = $(".admin-drawer-close");
   let adminMenu = $(".admin-menu");
 
   if (adminTopbar && adminSidebar && !adminMenu) {
@@ -54,9 +60,15 @@ document.addEventListener("DOMContentLoaded", () => {
     adminTopbar.prepend(adminMenu);
   }
 
-  bindMenu(adminMenu, adminSidebar, adminTopbar);
+  bindMenu(adminMenu, adminSidebar, mobileAdminBar || adminTopbar, adminBackdrop);
+
+  adminClose?.addEventListener("click", () => adminMenu?.click());
+  adminBackdrop?.addEventListener("click", () => {
+    if (adminSidebar?.classList.contains("open")) adminMenu?.click();
+  });
 
   const bars = [header, adminTopbar].filter(Boolean);
+  if (mobileAdminBar) bars.push(mobileAdminBar);
   if (bars.length) {
     let lastScrollY = window.scrollY;
     let ticking = false;
@@ -64,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const pinned = () =>
       panel?.classList.contains("open") ||
       adminSidebar?.classList.contains("open") ||
-      document.activeElement?.closest?.(".site-header, .admin-topbar");
+      document.activeElement?.closest?.(".site-header, .admin-topbar, .admin-mobile-bar");
 
     const updateBars = () => {
       const currentY = Math.max(window.scrollY, 0);

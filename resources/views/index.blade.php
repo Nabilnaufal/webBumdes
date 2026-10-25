@@ -78,7 +78,7 @@
         <div
             class="container split grid grid-cols-1 min-[961px]:grid-cols-[1.05fr_0.95fr] gap-7 min-[641px]:gap-14 items-center">
             <div class="photo overflow-hidden rounded-3xl shadow-2xl" data-aos="zoom-in">
-                <img class="w-full h-[400px] object-cover"
+                <img class="w-full h-auto object-contain"
                     src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=900&auto=format&fit=crop"
                     alt="Bumdes Marindal 2">
             </div>

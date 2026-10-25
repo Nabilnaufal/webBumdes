@@ -11,6 +11,6 @@ class Umkm extends Model
 
     public function products(): HasMany
     {
-        return $this->hasMany(Product::class)->orderBy('urutan', 'asc')->latest();
+        return $this->hasMany(Product::class)->latest();
     }
 }

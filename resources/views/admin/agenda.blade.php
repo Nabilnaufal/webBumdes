@@ -55,25 +55,34 @@
         <p class="mb-4 text-xs text-[var(--muted)]">Menampilkan <strong>{{ $agendas->total() }}</strong> berita untuk "<strong>{{ $search }}</strong>".</p>
     @endif
 
-    <div class="grid grid-cols-1 gap-5 min-[641px]:grid-cols-2 min-[1024px]:grid-cols-3">
-        @foreach ($agendas as $ag)
-            <article class="flex flex-col overflow-hidden rounded-2xl border bg-white" style="border-color:var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06)">
-                <div class="h-[180px] overflow-hidden bg-slate-100">
+    <div class="grid grid-cols-1 gap-6 min-[641px]:grid-cols-2 min-[961px]:grid-cols-3">
+        @foreach ($agendas as $i => $ag)
+            <article data-aos="fade-up" data-aos-delay="{{ $i * 100 }}" class="news-card">
+                <div class="news-media relative h-[220px] overflow-hidden bg-slate-900/10 min-[641px]:h-[250px]">
                     <img class="h-full w-full object-cover" src="{{ $ag->foto ? asset('storage/' . $ag->foto) : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=800&auto=format&fit=crop' }}" alt="{{ $ag->judul }}">
                 </div>
-                <div class="flex flex-1 flex-col p-4">
-                    <p class="mb-2 text-xs font-bold text-[var(--primary)]"><i class="fa-regular fa-calendar me-1"></i>{{ $ag->created_at?->translatedFormat('d F Y') }}</p>
-                    <h2 class="text-base font-extrabold leading-snug text-[var(--ink)]">{{ $ag->judul }}</h2>
-                    <p class="mt-2 line-clamp-3 text-sm text-[var(--muted)]">{{ $ag->deskripsi }}</p>
-                    <div class="mt-5 flex items-center justify-between gap-2 border-t pt-3" style="border-color:var(--line)">
-                        <a class="btn ghost flex items-center gap-1.5 !px-3 !py-1.5 text-xs" href="{{ route('admin.agenda.edit', $ag) }}">
+                <div class="news-body relative flex min-h-[280px] flex-1 flex-col bg-[#e7f1ef] px-5 pb-[108px] pt-5 min-[641px]:px-7 min-[641px]:pb-[112px] min-[641px]:pt-6">
+                    <p class="mb-2 flex items-center gap-1.5 text-xs font-bold text-[var(--primary)]">
+                        <i class="fa-regular fa-calendar"></i>
+                        {{ $ag->created_at?->translatedFormat('d F Y') }}
+                    </p>
+                    <h2 class="news-title line-clamp-2 text-xl font-extrabold leading-tight text-[#526368] min-[641px]:text-2xl">{{ $ag->judul }}</h2>
+                    <p class="news-excerpt mt-3 line-clamp-4 text-sm leading-relaxed text-[#263638] min-[641px]:text-base">{{ \Str::limit($ag->deskripsi, 180) }}</p>
+
+                    <div class="absolute bottom-5 left-5 flex items-center gap-2 min-[641px]:left-7">
+                        <a class="btn ghost flex items-center gap-1.5 !min-h-0 !px-3 !py-1.5 text-xs" href="{{ route('admin.agenda.edit', $ag) }}">
                             <i class="fa-solid fa-pen-to-square"></i> Edit
                         </a>
                         <form method="POST" action="{{ route('admin.agenda.destroy', $ag) }}" onsubmit="return confirm('Hapus berita ini?');">
                             @csrf
                             @method('DELETE')
-                            <button class="btn flex items-center gap-1.5 !bg-rose-600 !px-3 !py-1.5 !text-xs !text-white" type="submit"><i class="fa-solid fa-trash"></i> Hapus</button>
+                            <button class="btn flex items-center gap-1.5 !min-h-0 !bg-rose-600 !px-3 !py-1.5 !text-xs !text-white" type="submit"><i class="fa-solid fa-trash"></i> Hapus</button>
                         </form>
+                    </div>
+
+                    <div class="news-date absolute bottom-0 right-0 flex min-h-[76px] min-w-[105px] flex-col items-center justify-center rounded-tl-2xl bg-[#45b88e] px-4 py-3 text-center text-white min-[641px]:min-h-[84px] min-[641px]:min-w-[116px]">
+                        <span class="text-xl font-extrabold leading-none min-[641px]:text-2xl">{{ $ag->created_at?->translatedFormat('d M') }}</span>
+                        <span class="mt-1 text-sm font-bold leading-none min-[641px]:text-base">{{ $ag->created_at?->translatedFormat('Y') }}</span>
                     </div>
                 </div>
             </article>

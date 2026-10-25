@@ -119,13 +119,11 @@ class UmkmSeeder extends Seeder
 
             $umkm = Umkm::updateOrCreate(['nama' => $umkmData['nama']], array_merge($umkmData, ['status' => 'Aktif']));
 
-            foreach ($products as $position => $productData) {
+            foreach ($products as $productData) {
                 Product::updateOrCreate(
                     ['umkm_id' => $umkm->id, 'nama' => $productData['nama']],
                     array_merge($productData, [
                         'status' => 'Tampil',
-                        'urutan' => $position + 1,
-                        'tampil_beranda' => $position === 0,
                     ])
                 );
             }

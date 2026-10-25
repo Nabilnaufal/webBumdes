@@ -7,7 +7,7 @@
 <div class="container breadcrumb pt-8 pb-2 text-sm text-[var(--muted)]"><a href="{{ route('bumdes-products.index') }}">Produk Bumdes</a> / {{ $product->nama }}</div>
 <section class="section py-14 max-[640px]:py-10">
     <div class="container mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-8 min-[961px]:grid-cols-[minmax(0,1fr)_320px]">
-        <div class="photo bumdes-product-photo flex aspect-[4/3] w-full max-w-[720px] items-center justify-center justify-self-center overflow-hidden rounded-2xl border bg-white p-3 max-[640px]:p-2" style="border-color:var(--line); min-height:0; background:#fff">
+        <div class="photo bumdes-product-photo w-full max-w-[720px] justify-self-center overflow-hidden rounded-2xl border bg-white p-3 max-[640px]:p-2" style="border-color:var(--line); min-height:0; background:#fff">
             <img src="{{ $product->foto ? asset('storage/' . $product->foto) : 'https://placehold.co/1000x780/d9ead5/1b4332?text=' . urlencode($product->nama) }}" alt="{{ $product->nama }}" class="h-full w-full object-contain">
         </div>
         <aside class="self-start rounded-2xl border bg-white p-6 max-[640px]:p-5" style="border-color:var(--line); box-shadow:var(--shadow)">

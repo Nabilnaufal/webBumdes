@@ -1,5 +1,13 @@
-<aside class="admin-sidebar">
+<aside id="admin-sidebar" class="admin-sidebar" aria-label="Menu administrasi">
     <div>
+        <div class="admin-drawer-head">
+            <button class="admin-drawer-close" type="button" aria-label="Tutup menu">×</button>
+            <div class="admin-drawer-identity">
+                <span>Panel {{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</span>
+                <strong>{{ $setting->nama_desa ?? 'Bumdes Marindal 2' }}</strong>
+            </div>
+        </div>
+
         <a class="brand" href="{{ route('admin.dashboard') }}">
             {{--<span class="brand-mark">DS</span>--}}
             <img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo Bumdes" class="brand-mark">

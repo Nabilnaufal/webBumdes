@@ -48,14 +48,14 @@
 
             <div class="form-field">
                 <label class="label"><i class="fa-solid fa-image me-1 text-[var(--muted)]"></i> Foto Berita</label>
-                <div class="mb-3 flex items-center gap-4 rounded-2xl border bg-slate-50/50 p-3" style="border-color:var(--line)">
+                <div class="mb-3 flex flex-wrap items-center gap-4 rounded-2xl border bg-slate-50/50 p-3" style="border-color:var(--line)">
                     <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white">
                         <img id="agenda-preview" src="{{ isset($agenda) && $agenda->foto ? asset('storage/' . $agenda->foto) : '' }}" class="preview-img h-full w-full object-cover {{ isset($agenda) && $agenda->foto ? '' : 'hidden' }}">
                         <i id="agenda-placeholder" class="fa-solid fa-newspaper text-3xl text-slate-300 placeholder-box {{ isset($agenda) && $agenda->foto ? 'hidden' : '' }}"></i>
                     </div>
-                    <div class="text-xs text-[var(--muted)]">
+                    <div class="min-w-0 flex-1 text-xs text-[var(--muted)]">
                         <p class="mb-1 font-bold text-[var(--ink)]">Pratinjau Foto Berita</p>
-                        <p>Format JPG, PNG, atau WEBP — maksimal 2MB.</p>
+                        <p class="break-words">Format JPG, PNG, atau WEBP — maksimal 2MB.</p>
                     </div>
                 </div>
                 <input class="input" type="file" name="foto" accept="image/*" data-preview="#agenda-preview" data-placeholder="#agenda-placeholder">

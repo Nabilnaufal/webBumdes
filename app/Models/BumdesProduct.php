@@ -10,7 +10,5 @@ class BumdesProduct extends Model
 
     protected $casts = [
         'harga' => 'integer',
-        'urutan' => 'integer',
-        'tampil_beranda' => 'boolean',
     ];
 }

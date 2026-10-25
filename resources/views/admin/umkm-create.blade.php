@@ -70,14 +70,14 @@
             <!-- Foto Sampul Usaha dengan Pratinjau Langsung -->
             <div class="form-field col-span-full">
                 <label class="label" for="foto"><i class="fa-solid fa-image me-1 text-[var(--muted)]"></i> Foto Sampul Usaha</label>
-                <div class="flex items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
+                <div class="flex flex-wrap items-center gap-4 mb-3 p-3 rounded-2xl border bg-slate-50/50" style="border-color:var(--line)">
                     <div class="w-20 h-20 rounded-xl overflow-hidden border bg-white flex items-center justify-center shrink-0">
                         <img id="umkm-preview" src="{{ isset($umkm) && $umkm->foto ? asset('storage/' . $umkm->foto) : '' }}" class="preview-img w-full h-full object-cover {{ isset($umkm) && $umkm->foto ? '' : 'hidden' }}">
                         <i id="umkm-placeholder" class="fa-solid fa-store text-3xl text-slate-300 placeholder-box {{ isset($umkm) && $umkm->foto ? 'hidden' : '' }}"></i>
                     </div>
-                    <div class="text-xs text-[var(--muted)]">
+                    <div class="min-w-0 flex-1 text-xs text-[var(--muted)]">
                         <p class="font-bold text-[var(--ink)] mb-1">Pratinjau Foto Sampul</p>
-                        <p>Unggah foto lokasi usaha atau logo UMKM (JPG, PNG, WEBP — Maksimal 2MB).</p>
+                        <p class="break-words">Unggah foto lokasi usaha atau logo UMKM (JPG, PNG, WEBP — Maksimal 2MB).</p>
                     </div>
                 </div>
                 <input id="foto" name="foto" class="input" type="file" accept="image/*" data-preview="#umkm-preview" data-placeholder="#umkm-placeholder">
