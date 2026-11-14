@@ -172,7 +172,8 @@
 
             @if ($errors->any())
                 <div class="alert-error">
-                    <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Gagal Reset Password:</strong>
+                    <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Gagal Reset
+                        Password:</strong>
                     <ul style="margin: 0; padding-left: 18px;">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -189,7 +190,9 @@
                     <label for="email">Alamat Email</label>
                     <div class="input-group">
                         <i class="fa-solid fa-envelope input-icon"></i>
-                        <input id="email" class="auth-input" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus placeholder="admin@desasukamaju.id">
+                        <input id="email" class="auth-input" type="email" name="email"
+                            value="{{ old('email', $request->email) }}" required autofocus
+                            placeholder="admin@desamarindal2.id">
                     </div>
                 </div>
 
@@ -197,8 +200,10 @@
                     <label for="password">Password Baru</label>
                     <div class="input-group">
                         <i class="fa-solid fa-key input-icon"></i>
-                        <input id="password" class="auth-input" type="password" name="password" required placeholder="Minimal 8 karakter">
-                        <button type="button" class="password-toggle-btn" onclick="togglePassword('password', 'password-icon')" aria-label="Tampilkan Password">
+                        <input id="password" class="auth-input" type="password" name="password" required
+                            placeholder="Minimal 8 karakter">
+                        <button type="button" class="password-toggle-btn"
+                            onclick="togglePassword('password', 'password-icon')" aria-label="Tampilkan Password">
                             <i id="password-icon" class="fa-solid fa-eye"></i>
                         </button>
                     </div>
@@ -208,8 +213,11 @@
                     <label for="password_confirmation">Konfirmasi Password Baru</label>
                     <div class="input-group">
                         <i class="fa-solid fa-check-double input-icon"></i>
-                        <input id="password_confirmation" class="auth-input" type="password" name="password_confirmation" required placeholder="Ulangi password baru">
-                        <button type="button" class="password-toggle-btn" onclick="togglePassword('password_confirmation', 'confirm-icon')" aria-label="Tampilkan Konfirmasi Password">
+                        <input id="password_confirmation" class="auth-input" type="password"
+                            name="password_confirmation" required placeholder="Ulangi password baru">
+                        <button type="button" class="password-toggle-btn"
+                            onclick="togglePassword('password_confirmation', 'confirm-icon')"
+                            aria-label="Tampilkan Konfirmasi Password">
                             <i id="confirm-icon" class="fa-solid fa-eye"></i>
                         </button>
                     </div>

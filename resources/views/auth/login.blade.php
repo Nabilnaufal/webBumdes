@@ -231,7 +231,8 @@
             <div class="login-brand">
                 <div class="login-brand-mark">
                     @if ($setting?->logo)
-                        <img src="{{ asset('storage/' . ltrim($setting->logo, '/')) }}" alt="Logo {{ $setting->nama_desa ?? 'Bumdes' }}">
+                        <img src="{{ asset('storage/' . ltrim($setting->logo, '/')) }}"
+                            alt="Logo {{ $setting->nama_desa ?? 'Bumdes' }}">
                     @else
                         DS
                     @endif
@@ -248,7 +249,8 @@
 
             @if ($errors->any())
                 <div class="alert-error">
-                    <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Login Gagal:</strong>
+                    <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Login
+                        Gagal:</strong>
                     <ul style="margin: 0; padding-left: 18px;">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -264,7 +266,8 @@
                     <label for="email">Alamat Email Admin</label>
                     <div class="input-group">
                         <i class="fa-solid fa-envelope input-icon"></i>
-                        <input id="email" class="login-input" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@desasukamaju.id">
+                        <input id="email" class="login-input" type="email" name="email"
+                            value="{{ old('email') }}" required autofocus placeholder="admin@desamarindal.id">
                     </div>
                 </div>
 
@@ -272,8 +275,11 @@
                     <label for="password">Password</label>
                     <div class="input-group">
                         <i class="fa-solid fa-lock input-icon"></i>
-                        <input id="password" class="login-input" type="password" name="password" required placeholder="••••••••">
-                        <button type="button" class="password-toggle-btn" onclick="togglePassword('password', 'password-toggle-icon')" aria-label="Tampilkan Password">
+                        <input id="password" class="login-input" type="password" name="password" required
+                            placeholder="••••••••">
+                        <button type="button" class="password-toggle-btn"
+                            onclick="togglePassword('password', 'password-toggle-icon')"
+                            aria-label="Tampilkan Password">
                             <i id="password-toggle-icon" class="fa-solid fa-eye"></i>
                         </button>
                     </div>
