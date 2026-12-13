@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/images/desa-marindal-2-seal.png" alt="Desa Marindal 2 Official Seal" width="260">
+</p>
+
 <h1 align="center">BUMDes Marindal 2</h1>
 
 <p align="center">
