@@ -1,59 +1,142 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1 align="center">BUMDes Marindal 2</h1>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  Village-owned enterprise portal and local MSME directory for Desa Marindal 2.
 </p>
 
-## About Laravel
+<p align="center">
+  <img alt="Laravel" src="https://img.shields.io/badge/Backend-Laravel_12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white">
+  <img alt="PHP" src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Style-Tailwind_CSS_3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
+  <img alt="Alpine.js" src="https://img.shields.io/badge/Interactivity-Alpine.js-8BC0D0?style=for-the-badge&logo=alpinedotjs&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Build-Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white">
+  <img alt="Database" src="https://img.shields.io/badge/Database-MySQL_%7C_SQLite-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+BUMDes Marindal 2 is a web portal for a village-owned enterprise (*Badan Usaha Milik Desa*) and the small businesses around it. It gives the village a public catalog for BUMDes products and a directory of local MSMEs (*UMKM*), while administrators manage all content from a role-based dashboard.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The public site covers the home page, the MSME directory, product pages, the BUMDes catalog, and the village agenda. Every managed record is created and updated from the admin panel.
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Public home page with village and BUMDes information.
+- MSME directory with detail pages and per-business product listings.
+- BUMDes product catalog with search by name, category, or description and pagination.
+- Agenda page for village events.
+- Page-view tracking for public pages.
+- Site settings for the village name, email, address, and description.
+- Image upload service for business and product media.
+- Role-based admin area for `admin` and `superadmin` users.
+- CRUD for MSMEs, products, BUMDes products, agendas, and users.
+- Seeded demo data for MSMEs, products, and agendas.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Roles
 
-## Laravel Sponsors
+| Role | Capabilities |
+| --- | --- |
+| Public visitor | Browse the home page, MSME directory, BUMDes products, and agenda. |
+| Admin | Manage MSMEs, products, BUMDes products, and agendas. |
+| Superadmin | Everything an admin can do, plus user management and site settings. |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Tech Stack
 
-### Premium Partners
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| Framework | [Laravel 12](https://laravel.com/) | Routing, authentication, validation, and Blade views |
+| Language | [PHP 8.2+](https://www.php.net/) | Application runtime |
+| Styling | [Tailwind CSS 3](https://tailwindcss.com/) | UI styling |
+| Interactivity | [Alpine.js](https://alpinejs.dev/) | Lightweight client-side behavior |
+| Build | [Vite 7](https://vite.dev/) | Asset bundling |
+| Database | MySQL or SQLite | Data storage |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Project Structure
 
-## Contributing
+```text
+.
+|-- app/
+|   |-- Http/Controllers/
+|   |   |-- Admin/             # Dashboard, MSME, product, agenda, user, settings
+|   |   |-- Auth/              # Authentication and password reset
+|   |   `-- Public/            # Home, MSME directory, agenda
+|   |-- Http/Middleware/       # Role guard and page-view tracking
+|   |-- Models/                # Umkm, Product, BumdesProduct, Agenda, PageView, Setting, User
+|   `-- Services/ImageService.php
+|-- database/
+|   |-- migrations/
+|   `-- seeders/               # Demo MSMEs, products, and agendas
+|-- resources/views/           # Public and admin Blade templates
+|-- routes/web.php             # Public and admin routes
+|-- public/assets/             # CSS and JavaScript
+`-- README.md
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Requirements
 
-## Code of Conduct
+- PHP 8.2+ with the `pdo_mysql` or `pdo_sqlite`, `mbstring`, `openssl`, and `fileinfo` extensions.
+- [Composer](https://getcomposer.org/).
+- [Node.js 20+](https://nodejs.org/) and npm.
+- MySQL 8+ or SQLite for local development.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Installation
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/Nabilnaufal/webBumdes.git
+cd webBumdes
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Set the database connection in `.env`, then run:
 
-## License
+```bash
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The application is available at `http://localhost:8000`.
+
+## Environment Variables
+
+| Variable | Description |
+| --- | --- |
+| `APP_NAME` | Application name |
+| `APP_URL` | Public base URL |
+| `APP_TIMEZONE` | Application timezone |
+| `DB_CONNECTION` | `mysql` or `sqlite` |
+| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Database connection settings |
+| `SESSION_DRIVER`, `QUEUE_CONNECTION`, `CACHE_STORE` | Session, queue, and cache drivers |
+| `MAIL_MAILER` and related mail variables | Mail delivery settings |
+
+## Demo Accounts
+
+`php artisan migrate --seed` creates the following local development accounts. Both use the password `password`.
+
+| Role | Email |
+| --- | --- |
+| Superadmin | `superadmin@desamarindal2.id` |
+| Admin | `admin@desamarindal2.id` |
+
+The seeder also creates demo MSMEs, BUMDes products, and agenda entries. Change these credentials before deploying.
+
+## Useful Commands
+
+| Command | Description |
+| --- | --- |
+| `php artisan serve` | Start the local development server |
+| `php artisan migrate --seed` | Create tables and load demo data |
+| `php artisan migrate:fresh --seed` | Reset the database and reload demo data |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build production assets |
+| `php artisan test` | Run the test suite |
+
+## Notes
+
+- Public product searches only return BUMDes products with the `Tampil` status.
+- Public page views are recorded for reporting, not for user tracking.
+- Keep `.env`, uploaded files, and storage artifacts out of version control.
+- Run `php artisan storage:link` if uploaded images must be served from the `public/storage` path.
